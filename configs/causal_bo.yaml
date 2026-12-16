@@ -1,0 +1,29 @@
+causal_bo:
+  dml:
+    cv_folds: 5
+    crump_propensity_min: 0.05
+    crump_propensity_max: 0.95
+    min_robustness_value_rv: 0.10
+    cluster_col: "lot_id"
+    treatments:
+      - machine_speed_spm
+      - upper_tension_cn
+      - bobbin_tension_cn
+      - stitch_density_spi
+      - presser_foot_pressure_n
+  dice:
+    n_counterfactuals: 3
+    max_sparsity: 3
+    ood_penalty_weight: 0.50
+    lr: 0.05
+    steps: 200
+  botorch:
+    n_initial: 24
+    n_trials: 30
+    batch_q: 4
+    num_restarts: 10
+    raw_samples: 512
+    chance_constraint_confidence: 0.95
+    risk_threshold_tau: 0.15
+    epistemic_std_cap: 0.12
+    ood_min_p_value: 0.05

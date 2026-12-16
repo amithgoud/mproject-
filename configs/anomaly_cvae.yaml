@@ -1,0 +1,27 @@
+cvae:
+  # Conditioned strictly on physical fabric/seam descriptors (NEVER style_id)
+  conditioning_features:
+    - garment_type
+    - seam_type
+    - stitch_type
+    - fabric_weave
+    - fabric_gsm
+    - fabric_stretch_pct
+    - ply_count
+    - thread_tex
+  encoder_dims: [128, 64]
+  decoder_dims: [64, 128]
+  latent_dim: 16
+  beta_max: 2.0
+  n_cycles: 4
+  lr: 0.001
+  batch_size: 256
+  epochs: 100
+
+scoring:
+  w_recon: 0.45
+  w_mahal: 0.35
+  w_ecod: 0.20
+  alpha_ood: 0.05
+  unfamiliar_style_context_p_thresh: 0.05
+  process_fault_resid_quantile: 0.95

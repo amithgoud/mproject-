@@ -1,0 +1,49 @@
+# SeamGuard-Omni Core Requirements (Python 3.12 + CUDA 12.8 Blackwell)
+pyyaml>=6.0.2
+pydantic>=2.7
+pandas>=2.2
+pyarrow>=17.0
+scikit-learn>=1.5
+scipy>=1.13
+matplotlib>=3.9
+seaborn>=0.13
+pytest>=8.2
+
+# Tabular & Cold-Start & Uncertainty
+catboost>=1.2.7
+xgboost>=2.1
+tabpfn>=2.0   # NOTE: v2.5+/weights need a TABPFN_TOKEN licence; without it pipeline 02 records TabPFN as UNAVAILABLE (no silent fallback)
+tabicl>=2.0
+lightgbm>=4.5
+venn-abers>=1.4
+statsmodels>=0.14
+pyod>=2.0
+umap-learn>=0.5.6
+
+# Causal, XAI & Constrained Multi-Objective BO
+shap>=0.46
+econml>=0.15
+botorch>=0.12
+gpytorch>=1.13
+optuna>=4.0
+
+# Vision & Telemetry
+ultralytics>=8.3
+timm>=1.0.9
+opencv-python-headless>=4.10
+scikit-image>=0.24
+
+# Multimodal RAG, NLI & PDF Generation
+rank_bm25>=0.2.2
+sentence-transformers>=3.1
+transformers>=4.46
+accelerate>=1.0
+bitsandbytes>=0.44
+faiss-cpu>=1.9
+docling>=2.0
+pymupdf>=1.24
+reportlab>=4.2
+
+# UI Workbench
+streamlit>=1.39
+plotly>=5.24

@@ -1,0 +1,17 @@
+rag:
+  chunk_size_chars: 1400
+  chunk_overlap: 150
+  bm25_top_k: 25
+  dense_top_k: 25
+  rrf_k: 60
+  rerank_top_k: 5
+  embeddings_model: "BAAI/bge-m3"
+  reranker_model: "BAAI/bge-reranker-v2-m3"
+  colpali_model: "vidore/colpali-v1.3"
+  nli_model: "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli"
+  llm_model: "Qwen/Qwen2.5-14B-Instruct-AWQ"
+  llm_fallback_model: "Qwen/Qwen2.5-7B-Instruct"
+  thresholds:
+    min_rerank_score: 0.25
+    max_pre_nli_contradiction: 0.65
+    min_post_nli_entailment: 0.70

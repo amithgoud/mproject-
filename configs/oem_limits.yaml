@@ -1,0 +1,113 @@
+# Canonical OEM Machine Limits & Mutability Schema
+# Shared single source of truth across:
+#   1) Constrained SCM-DiCE Counterfactuals
+#   2) BoTorch MixedSingleTaskGP qLogNEHVI
+#   3) Multimodal RAG Gate 3 Deterministic Validator
+
+schema_version: "1.0"
+
+feature_roles:
+  identifiers:
+    - record_id
+    - lot_id
+    - garment_id
+    - style_id
+    - operator_shift
+    - timestamp
+    - data_origin
+    - is_synthetic
+  immutable_context:
+    - garment_type
+    - seam_type
+    - stitch_type
+    - fabric_weave
+    - fabric_gsm
+    - fabric_stretch_pct
+    - ply_count
+    - thread_tex
+    - ambient_temp_c
+    - ambient_rh_pct
+  controllable_machine:
+    - machine_speed_spm
+    - upper_tension_cn
+    - bobbin_tension_cn
+    - stitch_density_spi
+    - presser_foot_pressure_n
+    - needle_size_nm
+    - needle_point_type
+    - needle_hours_used
+
+global_bounds:
+  machine_speed_spm:
+    min: 1200.0
+    max: 5000.0
+    max_step_delta: 800.0
+    unit: "spm"
+  upper_tension_cn:
+    min: 40.0
+    max: 240.0
+    max_step_delta: 45.0
+    unit: "cN"
+  bobbin_tension_cn:
+    min: 12.0
+    max: 65.0
+    max_step_delta: 15.0
+    unit: "cN"
+  stitch_density_spi:
+    min: 6.0
+    max: 18.0
+    max_step_delta: 3.0
+    unit: "spi"
+  presser_foot_pressure_n:
+    min: 15.0
+    max: 65.0
+    max_step_delta: 12.0
+    unit: "N"
+  needle_size_nm:
+    allowed_values: [70, 80, 90, 100, 110]
+    unit: "Nm"
+  needle_point_type:
+    allowed_values: ["R_round", "SES_light_ball", "SUK_medium_ball", "LR_leather_wedge"]
+  needle_hours_used:
+    min: 0.0
+    max: 24.0
+    recommended_replace_at: 8.0
+    unit: "hours"
+
+fabric_category_overrides:
+  lightweight_delicate: # GSM < 140 (plain/satin/silk-like)
+    weaves: ["satin", "plain"]
+    max_gsm: 140.0
+    machine_speed_spm: {min: 1200.0, max: 3600.0}
+    upper_tension_cn: {min: 40.0, max: 135.0}
+    bobbin_tension_cn: {min: 12.0, max: 35.0}
+    stitch_density_spi: {min: 10.0, max: 18.0}
+    presser_foot_pressure_n: {min: 15.0, max: 35.0}
+    allowed_needle_size_nm: [70, 80, 90]
+  medium_knit_stretch: # stretch >= 8% (jersey/rib)
+    weaves: ["jersey", "rib"]
+    min_stretch_pct: 8.0
+    machine_speed_spm: {min: 1500.0, max: 4200.0}
+    upper_tension_cn: {min: 55.0, max: 165.0}
+    bobbin_tension_cn: {min: 15.0, max: 42.0}
+    stitch_density_spi: {min: 9.0, max: 16.0}
+    presser_foot_pressure_n: {min: 18.0, max: 42.0}
+    allowed_needle_size_nm: [70, 80, 90]
+    required_needle_points: ["SES_light_ball", "SUK_medium_ball"]
+  heavyweight_denim_twill: # GSM >= 260 (denim/twill)
+    weaves: ["denim", "twill"]
+    min_gsm: 260.0
+    machine_speed_spm: {min: 1500.0, max: 4500.0}
+    upper_tension_cn: {min: 95.0, max: 240.0}
+    bobbin_tension_cn: {min: 22.0, max: 65.0}
+    stitch_density_spi: {min: 6.0, max: 12.0}
+    presser_foot_pressure_n: {min: 30.0, max: 65.0}
+    allowed_needle_size_nm: [90, 100, 110]
+
+# Needle Nm vs Thread Tex physical pairing constraints
+needle_thread_compatibility:
+  "70":  {min_tex: 18.0, max_tex: 30.0}
+  "80":  {min_tex: 24.0, max_tex: 40.0}
+  "90":  {min_tex: 30.0, max_tex: 55.0}
+  "100": {min_tex: 40.0, max_tex: 75.0}
+  "110": {min_tex: 50.0, max_tex: 95.0}

@@ -1,0 +1,35 @@
+vision:
+  img_size: 640
+  batch_size: 16
+  epochs_yolo: 40
+  epochs_dinomaly: 30
+  epochs_mobilenet: 25
+  epochs_conv_ae: 30
+  color_preserving_aug:
+    hsv_h: 0.015
+    hsv_s: 0.20
+    hsv_v: 0.30
+    mosaic: 0.50
+  dinomaly:
+    backbone: "vit_small_patch14_dinov2.lvd142m"
+    input_size: 392
+    bottleneck_dropout: 0.20
+    decoder_layers: 4
+    lr: 0.0005
+  conv_ae_dssim:
+    patch_size: 128
+    latent_dim: 100
+    ssim_window: 11
+    lr: 0.0002
+  classes:
+    - normal
+    - skipped_stitch
+    - broken_stitch
+    - pinched_fabric
+    - crooked_seam
+    - thread_sagging
+    - puckering
+    - stain_damage
+    - needle_mark
+    - bobbin_pullup
+    - overlapped_stitch

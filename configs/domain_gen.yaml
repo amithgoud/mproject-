@@ -1,0 +1,10 @@
+domain_gen:
+  methods: ["erm", "groupdro", "deep_coral", "mk_mmd", "dann_gp"]
+  groupdro_eta: 0.05
+  lambda_coral: 0.50
+  lambda_mmd: 0.50
+  lambda_dann: 0.25
+  dann_gp_weight: 10.0
+  epochs: 80
+  lr: 0.0015
+  batch_size: 256

@@ -1,0 +1,58 @@
+defect_tasks:
+  - y_skipped_stitch
+  - y_open_seam
+  - y_fabric_damage
+  - y_uneven_stitching
+
+continuous_targets:
+  - y_seam_strength_n
+  - y_aql_defect_rate
+
+tabm:
+  k_ensemble: 32
+  plr_n_bins: 48
+  plr_d_embedding: 16
+  plr_sigma: 0.1
+  cat_d_embedding: 8
+  hidden_dims: [256, 256, 128]
+  dropout: 0.25
+  lr: 0.001
+  weight_decay: 0.001
+  batch_size: 256
+  max_epochs: 80
+  early_stopping_patience: 12
+  focal_gamma: 0.0      # plain BCE (calibration-friendly); v1 used focal 2.0 + learned log-var weights
+  cont_weight: 0.2
+  quantiles: [0.05, 0.50, 0.95]
+
+baselines:
+  catboost:
+    depth: 6
+    iterations: 1200
+    learning_rate: 0.04
+    l2_leaf_reg: 5.0
+  xgboost:
+    max_depth: 6
+    n_estimators: 800
+    learning_rate: 0.05
+    subsample: 0.85
+    colsample_bytree: 0.85
+  random_forest:
+    n_estimators: 400
+    max_depth: 16
+  ft_transformer:
+    n_blocks: 3
+    d_token: 64
+    n_heads: 4
+    dropout: 0.2
+    lr: 0.001
+    max_epochs: 80
+  tabpfn_v2:
+    max_coldstart_rows: 1000
+    max_features: 100
+
+uncertainty:
+  alpha_conformal: 0.10
+  mondrian_min_cell_size: 30
+  abstention_set_size_gt: 1
+  cqr_width_percentile_abstain: 0.90

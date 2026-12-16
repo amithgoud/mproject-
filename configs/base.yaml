@@ -1,0 +1,52 @@
+project:
+  name: "SeamGuard-Omni"
+  version: "4.0.0"
+  seed: 42
+  device: "cuda"
+  amp_dtype: "bfloat16"
+  human_in_the_loop_only: true
+
+paths:
+  root: "."
+  data_raw: "./data/raw"
+  data_synthetic: "./data/synthetic"
+  data_processed: "./data/processed"
+  vector_store: "./data/vector_store"
+  checkpoints: "./artifacts/checkpoints"
+  logs: "./artifacts/logs"
+  presentation: "./artifacts/presentation"
+
+splits:
+  n_folds: 5
+  group_key: "lot_id"
+  style_key: "style_id"
+  fabric_key: "fabric_weave"
+  time_key: "timestamp"
+  temporal_train_frac: 0.65
+  temporal_cal_frac: 0.15
+  temporal_test_frac: 0.20
+  logo_holdout_styles: ["STY-DENIM-JKT", "STY-SILK-BLOUSE", "STY-HOODIE-RIB"]
+  lofo_holdout_fabrics: ["satin", "rib"]
+
+governance:
+  forbid_mixed_synthetic_in_real_eval: true
+  require_explicit_synthetic_flag: true
+  require_zero_leakage_stage_isolation: true
+
+generator:
+  version: 2
+  n_rows: 12000
+  signal_scale: 0.7          # difficulty dial; worlds easy/hard use 1.0 / 0.45
+  worlds: {easy: 1.0, realistic: 0.7, hard: 0.45}
+  telemetry_machine_frac: 0.34
+  n_images: 1800
+
+benchmark:
+  dev_frac_lots: 0.80        # last 20% of lots (chronological) = untouched final test
+  cv_folds: 5
+  cv_repeats: 3
+  n_boot: 400
+  seeds: [11, 22, 33]
+  logo_folds: 6              # style-grouped folds
+  tune_trials_catboost: 20
+  tune_trials_lgbm: 30
