@@ -1,0 +1,34 @@
+{
+  "generator": "v2",
+  "seed": 42,
+  "n_rows": 12000,
+  "n_lots": 240,
+  "signal_scale": 0.7,
+  "intercepts": {
+    "skipped_stitch": -5.3371730512495805,
+    "open_seam": -5.271811376437203,
+    "fabric_damage": -4.3939343415655845,
+    "uneven_stitching": -5.2401194343181015
+  },
+  "label_miss_rate": 0.08,
+  "label_false_alarm": 0.004,
+  "target_prevalence": {
+    "skipped_stitch": 0.085,
+    "open_seam": 0.055,
+    "fabric_damage": 0.04,
+    "uneven_stitching": 0.045
+  },
+  "n_styles": 18,
+  "observed_prevalence": {
+    "skipped_stitch": 0.08583333333333333,
+    "open_seam": 0.05475,
+    "fabric_damage": 0.03816666666666667,
+    "uneven_stitching": 0.043333333333333335
+  },
+  "true_prevalence": {
+    "skipped_stitch": 0.08958333333333333,
+    "open_seam": 0.05583333333333333,
+    "fabric_damage": 0.037083333333333336,
+    "uneven_stitching": 0.042333333333333334
+  }
+}

@@ -1,0 +1,2 @@
+active_units,latent_dim,mean_kl_nats,per_dim_kl,free_bits,n_train,trained_with_labels,note
+4,4,2.077497959136963,"[0.8704, 0.0878, 0.2876, 0.8317]",0.08,8450,False,"v1 had KL~0.003 (posterior collapse); free-bits + beta ramp; settings-only x, context-only c"

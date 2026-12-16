@@ -1,0 +1,6 @@
+model,task,macro_f1,defect_auroc,defect_pr_auc,map50,is_synthetic
+StitchingNet_MobileNetV3,supervised_cls,0.9744,1.0,1.0,,True
+YOLO11s_Seam,object_detection,0.8359,,,0.9046,True
+Dinomaly_DINOv2_S14,unsupervised_surface_uad,,0.893,0.7922,,True
+PatchCore_DINOv2_S14,unsupervised_surface_uad,,0.7958,0.6695,,True
+ConvAE_DSSIM_Paper5,unsupervised_surface_uad,,0.579,0.3893,,True

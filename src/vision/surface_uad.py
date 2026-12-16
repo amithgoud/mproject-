@@ -59,13 +59,14 @@ class DinomalyDetector(nn.Module):
         img_size: int = 392,
         bottleneck_dropout: float = 0.20,
         decoder_layers: int = 4,
+        pretrained: bool = True,
     ) -> None:
         super().__init__()
         if backbone_name == "dinov2_vits14":
             backbone_name = "vit_small_patch14_dinov2.lvd142m"
         self.img_size = img_size
         self.encoder = timm.create_model(
-            backbone_name, pretrained=True, num_classes=0, img_size=img_size, dynamic_img_size=True
+            backbone_name, pretrained=pretrained, num_classes=0, img_size=img_size, dynamic_img_size=True
         )
         for p in self.encoder.parameters():
             p.requires_grad = False

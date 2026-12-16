@@ -1,0 +1,5 @@
+{
+  "TabPFN": "UNAVAILABLE: TabPFN could not run: OSError: [WinError 10038] An operation was attempted on something that is not a socket",
+  "TabICL": "ok",
+  "note": "tabpfn 10.3.0 requires one-time license acceptance + TABPFN_TOKEN (priorlabs.ai) to download weights; none available in this environment. v1 silently substituted logistic regression; v2 refuses to."
+}

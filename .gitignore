@@ -19,14 +19,23 @@ __pycache__/
 .agents/
 
 # Generated datasets, experiment output, and model weights
-/data/
-/artifacts/
+/data/*
+!/data/synthetic/
+!/data/vector_store/
+!/data/raw/
+/data/raw/*
+!/data/raw/manuals/
+/artifacts/*
+!/artifacts/checkpoints/
+!/artifacts/presentation/
 /runs/
 /catboost_info/
 *.pt
 *.pth
 *.ckpt
 *.safetensors
+!/artifacts/checkpoints/**/*.pt
+!/data/vector_store/*.pt
 *.log
 
 # Local reference papers

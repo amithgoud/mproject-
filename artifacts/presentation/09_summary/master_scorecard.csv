@@ -1,0 +1,11 @@
+phase,elapsed_wall_sec,peak_vram_mb
+phase1_data,0.14,0.0
+phase2_tabular,2662.67,9514.1
+phase2_uncertainty,100.75,318.1
+phase2_ood,100.76,318.1
+phase3_domain_gen,1840.17,304.4
+phase4_vision,521.62,2381.8
+phase4_telemetry,29.17,103.2
+phase5_causal_bo,1682.26,472.8
+phase6_rag,391.33,19846.5
+phase4_real_asm_telemetry,38.07,58.7

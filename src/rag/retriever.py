@@ -31,6 +31,9 @@ class HybridMultimodalRetriever:
             self.meta: dict[str, Any] = json.load(f)
         self.chunks: list[dict[str, Any]] = self.meta["chunks"]
         self.pages: list[dict[str, Any]] = self.meta["pages"]
+        for row in self.chunks + self.pages:
+            if row.get("image_path"):
+                row["image_path"] = str(ROOT_DIR / row["image_path"])
 
         with open(self.store_dir / "bm25.pkl", "rb") as f:
             self.bm25 = pickle.load(f)

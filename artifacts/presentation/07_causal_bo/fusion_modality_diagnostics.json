@@ -1,0 +1,9 @@
+{
+  "telemetry_seams_total": 4400,
+  "telemetry_test_seams": 1000,
+  "tel_anomaly_auroc_test_oof_final_model": 0.8983935151068533,
+  "vision_images_total": 1800,
+  "vision_test_images": 362,
+  "vision_defect_auroc_test": 1.0,
+  "note": "SYNTHETIC modalities; numbers show simulator behaviour, not field evidence"
+}

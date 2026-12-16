@@ -1,0 +1,14 @@
+{
+  "n_garments": 29,
+  "oem_violation_rate": 0.0,
+  "mean_sparsity": 2.8620689655172415,
+  "max_sparsity": 3,
+  "mean_pred_reduction": 0.6153513187464612,
+  "mean_oracle_reduction": 0.6291476831548422,
+  "oracle_valid_rate_ge_0.01": 0.9655172413793104,
+  "mean_oracle_reduction_needle_only": 0.5078254108354249,
+  "share_with_needle_replacement": 0.7241379310344828,
+  "share_plausible": 0.9655172413793104,
+  "mean_oracle_risk_before": 0.7424084101789062,
+  "mean_oracle_risk_after": 0.11326072702406415
+}

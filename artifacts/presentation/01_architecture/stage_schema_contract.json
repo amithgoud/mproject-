@@ -1,0 +1,159 @@
+{
+  "project": {
+    "name": "SeamGuard-Omni",
+    "version": "4.0.0",
+    "seed": 42,
+    "device": "cuda",
+    "amp_dtype": "bfloat16",
+    "human_in_the_loop_only": true
+  },
+  "generator": {
+    "generator": "v2",
+    "seed": 42,
+    "n_rows": 12000,
+    "n_lots": 240,
+    "signal_scale": 0.7,
+    "intercepts": {
+      "skipped_stitch": -5.3371730512495805,
+      "open_seam": -5.271811376437203,
+      "fabric_damage": -4.3939343415655845,
+      "uneven_stitching": -5.2401194343181015
+    },
+    "label_miss_rate": 0.08,
+    "label_false_alarm": 0.004,
+    "target_prevalence": {
+      "skipped_stitch": 0.085,
+      "open_seam": 0.055,
+      "fabric_damage": 0.04,
+      "uneven_stitching": 0.045
+    },
+    "n_styles": 18,
+    "observed_prevalence": {
+      "skipped_stitch": 0.08583333333333333,
+      "open_seam": 0.05475,
+      "fabric_damage": 0.03816666666666667,
+      "uneven_stitching": 0.043333333333333335
+    },
+    "true_prevalence": {
+      "skipped_stitch": 0.08958333333333333,
+      "open_seam": 0.05583333333333333,
+      "fabric_damage": 0.037083333333333336,
+      "uneven_stitching": 0.042333333333333334
+    }
+  },
+  "data_hash_sha256_16": "449451fbeb769c97",
+  "stage1_rows": 12000,
+  "stage1_lots": 240,
+  "stage1_styles": [
+    "STY-ATHL-RIB",
+    "STY-CANVAS-TOTE",
+    "STY-CHINO-PANT",
+    "STY-DENIM-JEAN",
+    "STY-DENIM-JKT",
+    "STY-DENIM-SHIRT",
+    "STY-GAB-SKIRT",
+    "STY-HOODIE-RIB",
+    "STY-LEGGING",
+    "STY-LINEN-DRESS",
+    "STY-OXFORD-SHIRT",
+    "STY-POLO-JERSEY",
+    "STY-POPLIN-SHIRT",
+    "STY-SATIN-LINING",
+    "STY-SATIN-SLIP",
+    "STY-SILK-BLOUSE",
+    "STY-TEE-JERSEY",
+    "STY-WORK-TWILL"
+  ],
+  "stage1_fabrics": [
+    "denim",
+    "jersey",
+    "plain",
+    "rib",
+    "satin",
+    "twill"
+  ],
+  "stage1_is_synthetic": true,
+  "stage1_features": [
+    "garment_type",
+    "seam_type",
+    "stitch_type",
+    "fabric_weave",
+    "fabric_gsm",
+    "fabric_stretch_pct",
+    "ply_count",
+    "thread_tex",
+    "ambient_temp_c",
+    "ambient_rh_pct",
+    "machine_speed_spm",
+    "upper_tension_cn",
+    "bobbin_tension_cn",
+    "stitch_density_spi",
+    "presser_foot_pressure_n",
+    "needle_size_nm",
+    "needle_point_type",
+    "needle_hours_used"
+  ],
+  "stage1_defect_targets": [
+    "y_skipped_stitch",
+    "y_open_seam",
+    "y_fabric_damage",
+    "y_uneven_stitching"
+  ],
+  "stage1_continuous_targets": [
+    "y_seam_strength_n",
+    "y_aql_defect_rate"
+  ],
+  "stage1_defect_prevalence": {
+    "y_skipped_stitch": 0.0858,
+    "y_open_seam": 0.0548,
+    "y_fabric_damage": 0.0382,
+    "y_uneven_stitching": 0.0433
+  },
+  "stage1_missing_rates": {
+    "ambient_temp_c": 0.0399,
+    "ambient_rh_pct": 0.0396,
+    "needle_hours_used": 0.0229
+  },
+  "stage2_rows": 378400,
+  "stage2_seams": 4400,
+  "stage2_seam_anomaly_rate": 0.1166,
+  "stage2_coverage_of_records": 0.3667,
+  "stage3_images": 1800,
+  "stage3_coverage_of_records": 0.15,
+  "stage3_class_counts": {
+    "normal": 1467,
+    "skipped_stitch": 139,
+    "stain_damage": 81,
+    "broken_stitch": 75,
+    "pinched_fabric": 38
+  },
+  "manual_pdfs": [
+    "OEM_Lockstitch_Manual_Rev2026.pdf",
+    "Apparel_Quality_SOP_Troubleshooting.pdf",
+    "Legacy_Bulletin_1998_Superseded.pdf"
+  ],
+  "splits_summary": {
+    "temporal": {
+      "train": 7800,
+      "cal": 1800,
+      "test": 2400
+    },
+    "logo": {
+      "train": 7900,
+      "cal": 2000,
+      "test": 2100
+    },
+    "lofo": {
+      "train": 6700,
+      "cal": 1700,
+      "test": 3600
+    }
+  },
+  "benchmark_split": {
+    "dev_rows": 9600,
+    "final_test_rows": 2400,
+    "dev_lots": 192,
+    "test_lots": 48
+  },
+  "notice": "ALL DATA IS SYNTHETIC (is_synthetic=True). Telemetry/vision metrics on it are simulator checks, not evidence."
+}

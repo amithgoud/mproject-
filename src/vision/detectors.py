@@ -33,9 +33,9 @@ class VisionManifestDataset(Dataset):
 class StitchingNetClassifier(nn.Module):
     """Paper 1 inspired MobileNetV3/MobileNetV1-style edge classifier with Grad-CAM support."""
 
-    def __init__(self, num_classes: int = 5, backbone_name: str = "mobilenetv3_large_100") -> None:
+    def __init__(self, num_classes: int = 5, backbone_name: str = "mobilenetv3_large_100", pretrained: bool = True) -> None:
         super().__init__()
-        self.backbone = timm.create_model(backbone_name, pretrained=True, num_classes=0, global_pool="")
+        self.backbone = timm.create_model(backbone_name, pretrained=pretrained, num_classes=0, global_pool="")
         feat_dim = self.backbone.num_features
         self.pool = nn.AdaptiveAvgPool2d(1)
         self.head = nn.Sequential(

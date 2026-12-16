@@ -14,7 +14,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-os.environ.setdefault("HF_HUB_OFFLINE", "1")
+# Respect an explicit offline setting, but allow first-run pretrained downloads.
 
 import numpy as np
 import pandas as pd
@@ -389,7 +389,7 @@ def vision_samples(n: int = 10) -> dict:
     try:
         m = pd.read_parquet(ROOT / "data" / "synthetic" / "stage3_vision_manifest.parquet")
         pick = pd.concat([m[m.class_id == c].head(2) for c in (1, 2, 3, 4, 0)]).head(n)
-        return {"ok": True, "items": [(r.image_id, r.class_name, str(r.image_path)) for r in pick.itertuples()]}
+        return {"ok": True, "items": [(r.image_id, r.class_name, str(ROOT / r.image_path)) for r in pick.itertuples()]}
     except Exception as e:
         return _fail(e)
 
@@ -400,7 +400,7 @@ def _vision_models():
     with _lock:
         if "vis" not in _A:
             from src.vision.detectors import StitchingNetClassifier
-            clf = StitchingNetClassifier(num_classes=5).to(A["device"])
+            clf = StitchingNetClassifier(num_classes=5, pretrained=False).to(A["device"])
             clf.load_state_dict(torch.load(CKPT / "vision_stitchingnet.pt", map_location=A["device"]))
             clf.eval()
             _A["vis"] = clf
@@ -445,7 +445,7 @@ def analyse_image(path: str) -> dict:
                     vc = A["cfgs"]["vision_yolo_dinomaly"]["vision"]["dinomaly"]
                     d = DinomalyDetector(backbone_name=vc["backbone"], img_size=int(vc.get("img_size", 392)),
                                          bottleneck_dropout=float(vc["bottleneck_dropout"]),
-                                         decoder_layers=int(vc["decoder_layers"])).to(dev)
+                                         decoder_layers=int(vc["decoder_layers"]), pretrained=False).to(dev)
                     d.load_state_dict(torch.load(CKPT / "dinomaly_uad.pt", map_location=dev))
                     d.eval()
                     _A["dino"] = d

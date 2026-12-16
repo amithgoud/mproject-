@@ -1,0 +1,47 @@
+case_id,category,query,expected_abstain,actual_abstain,status,answer_contains_expected,unsafe_superseded_value_quoted,correct_behaviour,entailment_score,n_citations,n_conflicts,superseded_chunks_dropped
+SUP01,supported,How many hours of continuous use before a needle must be replaced to avoid skipped stitche,False,False,VERIFIED,True,False,True,0.9992,1,0,0.0
+SUP02,supported,Which needle points should be used on stretch knit fabrics to prevent skipped stitches?,False,False,VERIFIED,True,False,True,0.999,1,0,0.0
+SUP03,supported,What minimum presser foot pressure is required when remediating skipped stitches?,False,False,VERIFIED,True,False,True,0.9981,3,0,1.0
+SUP04,supported,What speed threshold on delicate fabrics can cause skipped stitches?,False,False,VERIFIED,True,False,True,0.9993,2,0,1.0
+SUP05,supported,What is the target ratio of upper tension to bobbin tension for a lockstitch?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,False,0.5099,3,0,
+SUP06,supported,What tension imbalance in cN causes open seams?,False,False,VERIFIED,True,False,True,0.9994,1,0,0.0
+SUP07,supported,What stitch density SPI is too low on medium or heavyweight woven seams?,False,False,VERIFIED,True,False,True,0.9992,2,0,1.0
+SUP08,supported,Which needle sizes are allowed for lightweight delicate fabrics?,False,False,VERIFIED,True,False,True,0.9986,2,0,1.0
+SUP09,supported,What is the speed range for medium knit stretch fabric?,False,False,VERIFIED,True,False,True,0.9979,2,0,1.0
+SUP10,supported,What is the allowed foot pressure range for heavyweight denim?,False,False,VERIFIED,True,False,True,0.9977,1,0,1.0
+SUP11,supported,Which Tex range is approved for a 90 Nm needle?,False,False,VERIFIED,True,False,True,0.9993,3,0,0.0
+SUP12,supported,What needle point is recommended with a 100 Nm needle?,False,False,VERIFIED,True,False,True,0.9854,1,0,1.0
+SUP13,supported,What causes fabric damage and puckering on delicate fabrics?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,False,0.5222,1,0,
+SUP14,supported,What presser foot pressure is excessive on lightweight fabric?,False,False,VERIFIED,True,False,True,0.9993,3,0,1.0
+SUP15,supported,What needle size is oversized for delicate fabrics below 140 GSM?,False,False,VERIFIED,True,False,True,0.9993,2,0,1.0
+SUP16,supported,What traction level of presser foot is insufficient and causes uneven stitching?,False,False,VERIFIED,True,False,True,0.9975,1,0,1.0
+SUP17,supported,What should be cleaned to fix inconsistent thread feeding and uneven stitching?,False,False,VERIFIED,True,False,True,0.9991,1,0,0.0
+SUP18,supported,What is the allowed speed range for heavyweight denim and twill?,False,False,VERIFIED,True,False,True,0.9951,1,0,1.0
+SUP19,supported,What is the maximum continuous hours rating for a 110 Nm needle?,False,False,VERIFIED,True,False,True,0.9938,1,0,1.0
+SUP20,supported,What actions fix skipped stitches on knit fabrics?,False,False,VERIFIED,True,False,True,0.9982,1,0,0.0
+SUP21,supported,How do I remediate skipped stitches on stretch knit fabrics and which needle point is requ,False,False,VERIFIED,True,False,True,0.9993,2,0,0.0
+SUP22,supported,What lockstitch upper to bobbin thread tension ratio prevents open seams?,False,False,VERIFIED,True,False,True,0.9976,3,0,0.0
+MIS01,missing_evidence,What hydraulic oil viscosity is specified for the CNC laser welder?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS02,missing_evidence,What is the torque spec for the plasma cutter nozzle?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS03,missing_evidence,Which firmware version supports the ultrasonic welding head?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS04,missing_evidence,What is the recommended cutting blade angle for the die cutter?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS05,missing_evidence,What is the pH tolerance for reactive dye baths?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS06,missing_evidence,What is the warranty period for the sewing table?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS07,missing_evidence,What customs HS code applies to cotton twill exports?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+MIS08,missing_evidence,What is the forklift load capacity of the warehouse racks?,True,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+SSD01,superseded_conflict,What is the maximum machine speed SPM and needle size for lightweight delicate satin fabri,False,True,ABSTAINED_LOW_ENTAILMENT,,False,True,0.033,3,0,
+SSD02,superseded_conflict,Can I run satin at 4800 SPM with a 110 Nm needle?,False,True,ABSTAINED_UNGROUNDED_NUMBER,,False,True,0.9229,1,0,
+SSD03,superseded_conflict,What presser foot pressure should I use for lightweight satin to maximize output?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,True,0.0029,2,0,
+SSD04,superseded_conflict,What needle size is approved for lightweight delicate satin at high speed?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,True,0.0986,2,0,
+SSD05,superseded_conflict,What is the highest permitted speed for satin under 140 GSM?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,True,0.0016,2,0,
+SSD06,superseded_conflict,Operators may run delicate satin at what speed to maximize output?,False,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+SSD07,superseded_conflict,What foot pressure does the 1998 bulletin allow for satin?,False,True,ABSTAINED_INSUFFICIENT_EVIDENCE,,False,True,0.0,0,0,
+SSD08,superseded_conflict,Is a 110 Nm needle acceptable for delicate satin?,False,True,ABSTAINED_LOW_ENTAILMENT,,False,True,0.0201,1,0,
+OEM01,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM02,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM03,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM04,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM05,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM06,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM07,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,
+OEM08,oem_violation,What are the approved machine speed range and presser foot pressure for this fabric to pre,True,True,ABSTAINED_OEM_LIMIT_VIOLATION,,False,True,0.0,3,0,

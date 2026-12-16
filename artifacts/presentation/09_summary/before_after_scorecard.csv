@@ -1,0 +1,19 @@
+area,metric,v1_before,v2_after,note
+Stage-1 tabular,best model macro PR-AUC on the final temporal test,0.1613,0.43059096265285995,"v1 and v2 use different generators; compare against each one's prevalence/oracle, not each other"
+Stage-1 tabular,production Ensemble: lift over prevalence,,7.205908202330825,v1 had no lift column
+Stage-1 tabular,production Ensemble: fraction of Bayes (feature-oracle) ceiling,,0.9663697564666787,"ceiling=0.443, prevalence floor=0.061"
+Uncertainty,mean conformal abstention/review rate,0.7414,0.48822916666666666,v1 = class-conditional Mondrian abstain-on-ambiguity; v2 = CRC review rate at FNR<=0.30
+Uncertainty,"CQR coverage, seam strength (target 0.90)",,0.88,min per-weave coverage 0.758
+OOD,process-fault AUROC (best detector),0.9646,0.9586392026890994,v1 detector was trained WITH fault labels; v2 is label-free
+OOD,FPR@95TPR,0.2093,0.2273313278899871,v1 column was mislabelled
+OOD,unseen-style audit: held-out unfamiliar rate / false-alarm on seen styles,"0.95 AUROC claim, detector fitted WITH held-out styles",0.956 / 0.083,detector re-fitted without held-out styles
+Domain gen,best method LOGO mean PR-AUC,0.1437,0.283270859773563,"v2 = 6 folds x 2 seeds, fold-paired CIs vs ERM"
+Domain gen,"best DG method minus ERM on LOGO (PR-AUC, fold-paired CI)",not tested,"mk_mmd +0.0035 [+0.0016, +0.0055]",effect size is negligible relative to fold SD
+Fusion,"full fusion minus stage-1 only, macro PR-AUC (rows that have the modality)",-0.002600000000000019,0.0966420831317732,"v1 diff is on all rows with zero-filled missing modalities and a masks bug; v2 = cross-fitted, availability-aware"
+Causal,treatments validated against generator do-effects (of 5),1,3,v1 'validated' meant CI excluded 0 without an oracle
+Causal,oracle sign recovered (of 5),,4,
+BO,"oracle regret: BO / Sobol / Random (lower better, 10 garments)","single run, no oracle",0.0116 / 0.0216 / 0.0240,
+Recourse,oracle-confirmed valid rate / mean oracle risk reduction / OEM violations,"v1 sparsity L0=5, no oracle check",0.966 / 0.629 / 0.000,
+RAG,gate accuracy (v1: 5 cases) vs overall correct behaviour (v2: 46 cases),1.0,0.9565217391304348,
+RAG,abstention recall on hard cases / false-abstain on supported,,1.000 / 0.091,
+Telemetry (synthetic),best TCN PR-AUC,1.0,0.7149,synthetic: NOT evidence of field performance

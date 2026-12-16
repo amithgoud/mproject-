@@ -1,0 +1,29 @@
+# Runtime versions from the environment that produced the bundled checkpoints.
+# Python 3.12; install torch/torchvision for your CPU or CUDA hardware first.
+numpy==2.5.4
+pandas==3.1.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.18.1
+catboost==1.2.10
+lightgbm==4.7.0
+xgboost==3.4.1
+pyod==3.6.9
+venn-abers==1.5.4
+PyYAML==6.0.4
+pydantic==2.14.4
+timm==1.0.31
+ultralytics==8.4.228
+scikit-image==0.26.0
+streamlit==1.68.0
+plotly==7.2.0
+botorch==0.18.1
+gpytorch==1.15.2
+rank-bm25==0.2.2
+sentence-transformers==6.3.0
+transformers==5.26.0
+accelerate==1.16.0
+faiss-cpu==1.16.1
+colpali_engine==0.3.18
+pymupdf==2.2
+reportlab==5.1.3

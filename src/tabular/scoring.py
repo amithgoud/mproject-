@@ -46,14 +46,28 @@ class TabularScorer:
 
     @classmethod
     def from_disk(cls, device: str | None = None) -> "TabularScorer":
+        import io
         import pickle
 
         from src.utils.config import get_device
 
         device = device or get_device(True)
         cfgs = load_all_configs()
+        class DeviceUnpickler(pickle.Unpickler):
+            # Bundled trusted sklearn/PyTorch objects may contain CUDA tensors.
+            def find_class(self, module, name):
+                if module == "torch.storage" and name == "_load_from_bytes":
+                    return lambda data: torch.load(io.BytesIO(data), map_location=device, weights_only=False)
+                return super().find_class(module, name)
+
         with open(ROOT_DIR / "artifacts" / "checkpoints" / "tabular_bundle.pkl", "rb") as f:
-            bundle = pickle.load(f)
+            bundle = DeviceUnpickler(f).load()
+        ood = bundle.get("ood_suite")
+        if ood is not None and hasattr(ood, "device"):
+            ood.device = device
+            for value in vars(ood).values():
+                if isinstance(value, torch.nn.Module):
+                    value.to(device)
         t_cfg = bundle.get("tabm_cfg") or cfgs["tabular_tabm"]["tabm"]
         tabm = build_tabm_from_cfg(bundle["prep"], t_cfg, device)
         tabm.load_state_dict(torch.load(ROOT_DIR / "artifacts" / "checkpoints" / "tabm_temporal.pt", map_location=device))

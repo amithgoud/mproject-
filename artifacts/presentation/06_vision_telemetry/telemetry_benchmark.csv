@@ -1,0 +1,4 @@
+model,is_synthetic,pr_auc,roc_auc,fpr_at_90rec,test_tpr_at_val_tau,test_fpr_at_val_tau,precision_at_6pct_prev
+Causal_Dilated_TCN,True,0.7149,0.8804,0.4348,0.6947,0.0609,0.4215
+Light_PatchTST,True,0.6301,0.8572,0.4882,0.5158,0.0422,0.438
+Paper8_CNN1D_CausalNorm,True,0.2159,0.631,0.8075,0.5895,0.3814,0.0898

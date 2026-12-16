@@ -1,0 +1,901 @@
+{
+  "phase1_data": {
+    "project": {
+      "name": "SeamGuard-Omni",
+      "version": "4.0.0",
+      "seed": 42,
+      "device": "cuda",
+      "amp_dtype": "bfloat16",
+      "human_in_the_loop_only": true
+    },
+    "generator": {
+      "generator": "v2",
+      "seed": 42,
+      "n_rows": 12000,
+      "n_lots": 240,
+      "signal_scale": 0.7,
+      "intercepts": {
+        "skipped_stitch": -5.3371730512495805,
+        "open_seam": -5.271811376437203,
+        "fabric_damage": -4.3939343415655845,
+        "uneven_stitching": -5.2401194343181015
+      },
+      "label_miss_rate": 0.08,
+      "label_false_alarm": 0.004,
+      "target_prevalence": {
+        "skipped_stitch": 0.085,
+        "open_seam": 0.055,
+        "fabric_damage": 0.04,
+        "uneven_stitching": 0.045
+      },
+      "n_styles": 18,
+      "observed_prevalence": {
+        "skipped_stitch": 0.08583333333333333,
+        "open_seam": 0.05475,
+        "fabric_damage": 0.03816666666666667,
+        "uneven_stitching": 0.043333333333333335
+      },
+      "true_prevalence": {
+        "skipped_stitch": 0.08958333333333333,
+        "open_seam": 0.05583333333333333,
+        "fabric_damage": 0.037083333333333336,
+        "uneven_stitching": 0.042333333333333334
+      }
+    },
+    "data_hash_sha256_16": "449451fbeb769c97",
+    "stage1_rows": 12000,
+    "stage1_lots": 240,
+    "stage1_styles": [
+      "STY-ATHL-RIB",
+      "STY-CANVAS-TOTE",
+      "STY-CHINO-PANT",
+      "STY-DENIM-JEAN",
+      "STY-DENIM-JKT",
+      "STY-DENIM-SHIRT",
+      "STY-GAB-SKIRT",
+      "STY-HOODIE-RIB",
+      "STY-LEGGING",
+      "STY-LINEN-DRESS",
+      "STY-OXFORD-SHIRT",
+      "STY-POLO-JERSEY",
+      "STY-POPLIN-SHIRT",
+      "STY-SATIN-LINING",
+      "STY-SATIN-SLIP",
+      "STY-SILK-BLOUSE",
+      "STY-TEE-JERSEY",
+      "STY-WORK-TWILL"
+    ],
+    "stage1_fabrics": [
+      "denim",
+      "jersey",
+      "plain",
+      "rib",
+      "satin",
+      "twill"
+    ],
+    "stage1_is_synthetic": true,
+    "stage1_features": [
+      "garment_type",
+      "seam_type",
+      "stitch_type",
+      "fabric_weave",
+      "fabric_gsm",
+      "fabric_stretch_pct",
+      "ply_count",
+      "thread_tex",
+      "ambient_temp_c",
+      "ambient_rh_pct",
+      "machine_speed_spm",
+      "upper_tension_cn",
+      "bobbin_tension_cn",
+      "stitch_density_spi",
+      "presser_foot_pressure_n",
+      "needle_size_nm",
+      "needle_point_type",
+      "needle_hours_used"
+    ],
+    "stage1_defect_targets": [
+      "y_skipped_stitch",
+      "y_open_seam",
+      "y_fabric_damage",
+      "y_uneven_stitching"
+    ],
+    "stage1_continuous_targets": [
+      "y_seam_strength_n",
+      "y_aql_defect_rate"
+    ],
+    "stage1_defect_prevalence": {
+      "y_skipped_stitch": 0.0858,
+      "y_open_seam": 0.0548,
+      "y_fabric_damage": 0.0382,
+      "y_uneven_stitching": 0.0433
+    },
+    "stage1_missing_rates": {
+      "ambient_temp_c": 0.0399,
+      "ambient_rh_pct": 0.0396,
+      "needle_hours_used": 0.0229
+    },
+    "stage2_rows": 378400,
+    "stage2_seams": 4400,
+    "stage2_seam_anomaly_rate": 0.1166,
+    "stage2_coverage_of_records": 0.3667,
+    "stage3_images": 1800,
+    "stage3_coverage_of_records": 0.15,
+    "stage3_class_counts": {
+      "normal": 1467,
+      "skipped_stitch": 139,
+      "stain_damage": 81,
+      "broken_stitch": 75,
+      "pinched_fabric": 38
+    },
+    "manual_pdfs": [
+      "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "Legacy_Bulletin_1998_Superseded.pdf"
+    ],
+    "splits_summary": {
+      "temporal": {
+        "train": 7800,
+        "cal": 1800,
+        "test": 2400
+      },
+      "logo": {
+        "train": 7900,
+        "cal": 2000,
+        "test": 2100
+      },
+      "lofo": {
+        "train": 6700,
+        "cal": 1700,
+        "test": 3600
+      }
+    },
+    "benchmark_split": {
+      "dev_rows": 9600,
+      "final_test_rows": 2400,
+      "dev_lots": 192,
+      "test_lots": 48
+    },
+    "notice": "ALL DATA IS SYNTHETIC (is_synthetic=True). Telemetry/vision metrics on it are simulator checks, not evidence.",
+    "elapsed_wall_sec": 0.14,
+    "peak_vram_mb": 0.0
+  },
+  "phase2_tabular": {
+    "final_test": [
+      {
+        "model": "Prevalence",
+        "macro_pr_auc": 0.0609375,
+        "frac_of_ceiling": 0.13756671095146644
+      },
+      {
+        "model": "LR_raw",
+        "macro_pr_auc": 0.3498287951967333,
+        "frac_of_ceiling": 0.7897402543807798
+      },
+      {
+        "model": "LR_eng",
+        "macro_pr_auc": 0.421032018896213,
+        "frac_of_ceiling": 0.9504818879147929
+      },
+      {
+        "model": "CatBoost_v1style",
+        "macro_pr_auc": 0.35319480111066265,
+        "frac_of_ceiling": 0.7973390295622763
+      },
+      {
+        "model": "CatBoost_tuned",
+        "macro_pr_auc": 0.4187366466544277,
+        "frac_of_ceiling": 0.9453000736015754
+      },
+      {
+        "model": "LightGBM_tuned",
+        "macro_pr_auc": 0.418051895564795,
+        "frac_of_ceiling": 0.9437542445928172
+      },
+      {
+        "model": "RandomForest",
+        "macro_pr_auc": 0.3764567253384788,
+        "frac_of_ceiling": 0.8498529398215239
+      },
+      {
+        "model": "MLP",
+        "macro_pr_auc": 0.32321277576379887,
+        "frac_of_ceiling": 0.7296544574247329
+      },
+      {
+        "model": "TabM",
+        "macro_pr_auc": 0.35121024348152696,
+        "frac_of_ceiling": 0.7928588807912595
+      },
+      {
+        "model": "TabICL",
+        "macro_pr_auc": 0.42593666392152774,
+        "frac_of_ceiling": 0.9615541485837903
+      },
+      {
+        "model": "Ensemble",
+        "macro_pr_auc": 0.42806981883476136,
+        "frac_of_ceiling": 0.9663697564666787
+      },
+      {
+        "model": "Ensemble+TabICL",
+        "macro_pr_auc": 0.43059096265285995,
+        "frac_of_ceiling": 0.9720612512423331
+      },
+      {
+        "model": "ORACLE_feature_level",
+        "macro_pr_auc": 0.44296690368281577,
+        "frac_of_ceiling": 1.0
+      },
+      {
+        "model": "ORACLE_full_latent(not attainable)",
+        "macro_pr_auc": 0.4809438246961942,
+        "frac_of_ceiling": 1.0857330890810108
+      }
+    ],
+    "backend_status": {
+      "TabPFN": "UNAVAILABLE: TabPFN could not run: OSError: [WinError 10038] An operation was attempted on something that is not a socket"
+    },
+    "tuned_hp": {
+      "catboost_tuned": {
+        "depth": 3,
+        "learning_rate": 0.03631076947704838,
+        "l2_leaf_reg": 2.223118571258421,
+        "iterations": 1200,
+        "rsm": 0.6029621523945045
+      },
+      "lgbm_tuned": {
+        "num_leaves": 4,
+        "learning_rate": 0.020393976721446577,
+        "min_child_samples": 52,
+        "reg_lambda": 1.4840243308330603,
+        "colsample_bytree": 0.6709091784581109,
+        "subsample": 0.8131694190614941,
+        "n_estimators": 1500
+      },
+      "lr_C": 0.03,
+      "tabm_cfg": {
+        "k_ensemble": 32,
+        "plr_n_bins": 16,
+        "plr_d_embedding": 16,
+        "plr_sigma": 0.1,
+        "cat_d_embedding": 8,
+        "hidden_dims": [
+          256,
+          128
+        ],
+        "dropout": 0.2,
+        "lr": 0.001,
+        "weight_decay": 0.01,
+        "batch_size": 256,
+        "max_epochs": 80,
+        "early_stopping_patience": 12,
+        "focal_gamma": 0.0,
+        "cont_weight": 0.2,
+        "quantiles": [
+          0.05,
+          0.5,
+          0.95
+        ]
+      }
+    },
+    "elapsed_wall_sec": 2662.67,
+    "peak_vram_mb": 9514.1
+  },
+  "phase2_uncertainty": {
+    "calibration": "venn_abers",
+    "triage_crc030": [
+      {
+        "mode": "CRC_fnr<=0.30",
+        "head": "skipped_stitch",
+        "threshold": 0.13651877133105803,
+        "review_rate": 0.18708333333333332,
+        "fnr": 0.29767441860465116,
+        "precision_of_review": 0.3363028953229399,
+        "lift_of_review": 3.754078831511887,
+        "n_pos": 215
+      },
+      {
+        "mode": "CRC_fnr<=0.30",
+        "head": "open_seam",
+        "threshold": 0.044164037854889586,
+        "review_rate": 0.4225,
+        "fnr": 0.2043795620437956,
+        "precision_of_review": 0.10749506903353057,
+        "lift_of_review": 1.8831252969377617,
+        "n_pos": 137
+      },
+      {
+        "mode": "CRC_fnr<=0.30",
+        "head": "fabric_damage",
+        "threshold": 0.019637462235649546,
+        "review_rate": 0.9295833333333333,
+        "fnr": 0.009433962264150941,
+        "precision_of_review": 0.047064096817570594,
+        "lift_of_review": 1.065602192095938,
+        "n_pos": 106
+      },
+      {
+        "mode": "CRC_fnr<=0.30",
+        "head": "uneven_stitching",
+        "threshold": 0.023136363559890915,
+        "review_rate": 0.41375,
+        "fnr": 0.17322834645669294,
+        "precision_of_review": 0.10574018126888217,
+        "lift_of_review": 1.9982396460261198,
+        "n_pos": 127
+      }
+    ],
+    "cqr": [
+      {
+        "target": "y_seam_strength_n",
+        "unit": "N",
+        "coverage": 0.88,
+        "target_coverage": 0.9,
+        "mean_width": 107.09317779541016,
+        "median_width": 102.80404663085938,
+        "mae_median_pred": 27.492141723632812,
+        "min_weave_coverage": 0.7584615384615384,
+        "coverage_by_weave": "{\"denim\": 0.903, \"plain\": 0.918, \"twill\": 0.949, \"jersey\": 0.758, \"rib\": 0.94}",
+        "cqr_margin": -20.883544921875
+      },
+      {
+        "target": "y_aql_defect_rate",
+        "unit": "fraction",
+        "coverage": 0.89125,
+        "target_coverage": 0.9,
+        "mean_width": 0.04274817556142807,
+        "median_width": 0.03853330761194229,
+        "mae_median_pred": 0.008566875010728836,
+        "min_weave_coverage": 0.8666666666666667,
+        "coverage_by_weave": "{\"denim\": 0.867, \"plain\": 0.909, \"twill\": 0.92, \"jersey\": 0.871, \"rib\": 0.92}",
+        "cqr_margin": 0.0008377137128263712
+      }
+    ],
+    "any_defect": {
+      "any_defect_ap": 0.5983302508167219,
+      "any_defect_prevalence": 0.1925,
+      "any_defect_brier_skill": 0.2664964087673938,
+      "any_defect_cal_slope": 1.132088110624667,
+      "any_head_review_rate_CRC030": 0.9420833333333334,
+      "any_head_FNR_CRC030": 0.02164502164502169
+    },
+    "elapsed_wall_sec": 100.75,
+    "peak_vram_mb": 318.1
+  },
+  "phase2_ood": {
+    "ood_rows": [
+      {
+        "detector": "ProcessContextOOD(fused)",
+        "auroc": 0.9586392026890994,
+        "auprc": 0.701164220228761,
+        "fpr_at_95tpr": 0.2273313278899871,
+        "tpr_at_5pct_fpr": 0.8493150684931506,
+        "flag_rate_alpha05": 0.0575,
+        "trained_with_fault_labels": false,
+        "n_faults": 73,
+        "n_test": 2400
+      },
+      {
+        "detector": "component:res_maha",
+        "auroc": 0.9535353297502221,
+        "auprc": 0.7256887378374404,
+        "fpr_at_95tpr": 0.27675118177911473,
+        "tpr_at_5pct_fpr": 0.8493150684931506,
+        "trained_with_fault_labels": false,
+        "n_faults": 73,
+        "n_test": 2400
+      },
+      {
+        "detector": "component:ecod",
+        "auroc": 0.8716614372082344,
+        "auprc": 0.18077453112975966,
+        "fpr_at_95tpr": 0.4082509669101848,
+        "tpr_at_5pct_fpr": 0.3561643835616438,
+        "trained_with_fault_labels": false,
+        "n_faults": 73,
+        "n_test": 2400
+      },
+      {
+        "detector": "component:vae_recon",
+        "auroc": 0.9482195312913917,
+        "auprc": 0.6239029190595371,
+        "fpr_at_95tpr": 0.26085088096261283,
+        "tpr_at_5pct_fpr": 0.726027397260274,
+        "trained_with_fault_labels": false,
+        "n_faults": 73,
+        "n_test": 2400
+      },
+      {
+        "detector": "IsolationForest(flat, matched inputs)",
+        "auroc": 0.6409098668989998,
+        "auprc": 0.07198232106415191,
+        "fpr_at_95tpr": 0.8899871078642029,
+        "tpr_at_5pct_fpr": 0.2054794520547945,
+        "trained_with_fault_labels": false,
+        "n_faults": 73,
+        "n_test": 2400
+      }
+    ],
+    "vae": {
+      "active_units": 4,
+      "latent_dim": 4,
+      "mean_kl_nats": 2.077497959136963,
+      "per_dim_kl": [
+        0.8704,
+        0.0878,
+        0.2876,
+        0.8317
+      ],
+      "free_bits": 0.08,
+      "n_train": 8450,
+      "trained_with_labels": false
+    },
+    "elapsed_wall_sec": 100.76,
+    "peak_vram_mb": 318.1
+  },
+  "phase3_domain_gen": {
+    "summary": [
+      {
+        "axis": "lofo",
+        "method": "deep_coral",
+        "mean_pr_auc": 0.2988302568578931,
+        "worst_fold_pr_auc": 0.17201288798778874,
+        "fold_sd": 0.0991606743069631,
+        "n_folds": 6,
+        "diff_vs_erm": -0.0003054926255258439,
+        "diff_ci_lo": -0.0006618397267991715,
+        "diff_ci_hi": 7.571122849732899e-05,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "lofo",
+        "method": "erm",
+        "mean_pr_auc": 0.299135749483419,
+        "worst_fold_pr_auc": 0.17268820655712136,
+        "fold_sd": 0.09939512508056013,
+        "n_folds": 6,
+        "diff_vs_erm": 0.0,
+        "diff_ci_lo": 0.0,
+        "diff_ci_hi": 0.0,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "lofo",
+        "method": "groupdro",
+        "mean_pr_auc": 0.28884620156352164,
+        "worst_fold_pr_auc": 0.16967214774021416,
+        "fold_sd": 0.0913637521069275,
+        "n_folds": 6,
+        "diff_vs_erm": -0.01028954791989728,
+        "diff_ci_lo": -0.021381840725694195,
+        "diff_ci_hi": 0.0010207663849354232,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "lofo",
+        "method": "mk_mmd",
+        "mean_pr_auc": 0.29786619653436724,
+        "worst_fold_pr_auc": 0.17094318243599418,
+        "fold_sd": 0.09605500188743046,
+        "n_folds": 6,
+        "diff_vs_erm": -0.0012695529490516916,
+        "diff_ci_lo": -0.005818469083837814,
+        "diff_ci_hi": 0.0026636361179462977,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "logo",
+        "method": "deep_coral",
+        "mean_pr_auc": 0.2801081651332992,
+        "worst_fold_pr_auc": 0.1973116807593479,
+        "fold_sd": 0.0756357610808729,
+        "n_folds": 6,
+        "diff_vs_erm": 0.0003501829657394512,
+        "diff_ci_lo": -0.0003441206111860567,
+        "diff_ci_hi": 0.0011859192858375,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "logo",
+        "method": "erm",
+        "mean_pr_auc": 0.2797579821675598,
+        "worst_fold_pr_auc": 0.1970937987874785,
+        "fold_sd": 0.07565564096304242,
+        "n_folds": 6,
+        "diff_vs_erm": 0.0,
+        "diff_ci_lo": 0.0,
+        "diff_ci_hi": 0.0,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "logo",
+        "method": "groupdro",
+        "mean_pr_auc": 0.27418523966222214,
+        "worst_fold_pr_auc": 0.1885588177577003,
+        "fold_sd": 0.08114435791150675,
+        "n_folds": 6,
+        "diff_vs_erm": -0.005572742505337629,
+        "diff_ci_lo": -0.01572550220879596,
+        "diff_ci_hi": 0.004787729363645456,
+        "significant_vs_erm": false,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      },
+      {
+        "axis": "logo",
+        "method": "mk_mmd",
+        "mean_pr_auc": 0.283270859773563,
+        "worst_fold_pr_auc": 0.20143978382764205,
+        "fold_sd": 0.07510078398749741,
+        "n_folds": 6,
+        "diff_vs_erm": 0.0035128776060032313,
+        "diff_ci_lo": 0.0015997565575312188,
+        "diff_ci_hi": 0.0054866595105183364,
+        "significant_vs_erm": true,
+        "dann_gp": "not run (implementation bug, removed)",
+        "is_synthetic": true
+      }
+    ],
+    "elapsed_wall_sec": 1840.17,
+    "peak_vram_mb": 304.4
+  },
+  "phase4_vision": {
+    "vision_rows": [
+      {
+        "model": "StitchingNet_MobileNetV3",
+        "task": "supervised_cls",
+        "macro_f1": 0.9744,
+        "defect_auroc": 1.0,
+        "defect_pr_auc": 1.0,
+        "map50": null,
+        "is_synthetic": true
+      },
+      {
+        "model": "YOLO11s_Seam",
+        "task": "object_detection",
+        "macro_f1": 0.8359,
+        "defect_auroc": null,
+        "defect_pr_auc": null,
+        "map50": 0.9046,
+        "is_synthetic": true
+      },
+      {
+        "model": "Dinomaly_DINOv2_S14",
+        "task": "unsupervised_surface_uad",
+        "macro_f1": null,
+        "defect_auroc": 0.893,
+        "defect_pr_auc": 0.7922,
+        "map50": null,
+        "is_synthetic": true
+      },
+      {
+        "model": "PatchCore_DINOv2_S14",
+        "task": "unsupervised_surface_uad",
+        "macro_f1": null,
+        "defect_auroc": 0.7958,
+        "defect_pr_auc": 0.6695,
+        "map50": null,
+        "is_synthetic": true
+      },
+      {
+        "model": "ConvAE_DSSIM_Paper5",
+        "task": "unsupervised_surface_uad",
+        "macro_f1": null,
+        "defect_auroc": 0.579,
+        "defect_pr_auc": 0.3893,
+        "map50": null,
+        "is_synthetic": true
+      }
+    ],
+    "elapsed_wall_sec": 521.62,
+    "peak_vram_mb": 2381.8
+  },
+  "phase4_telemetry": {
+    "telemetry_rows": [
+      {
+        "model": "Causal_Dilated_TCN",
+        "is_synthetic": true,
+        "pr_auc": 0.7149,
+        "roc_auc": 0.8804,
+        "fpr_at_90rec": 0.4348,
+        "test_tpr_at_val_tau": 0.6947,
+        "test_fpr_at_val_tau": 0.0609,
+        "precision_at_6pct_prev": 0.4215
+      },
+      {
+        "model": "Light_PatchTST",
+        "is_synthetic": true,
+        "pr_auc": 0.6301,
+        "roc_auc": 0.8572,
+        "fpr_at_90rec": 0.4882,
+        "test_tpr_at_val_tau": 0.5158,
+        "test_fpr_at_val_tau": 0.0422,
+        "precision_at_6pct_prev": 0.438
+      },
+      {
+        "model": "Paper8_CNN1D_CausalNorm",
+        "is_synthetic": true,
+        "pr_auc": 0.2159,
+        "roc_auc": 0.631,
+        "fpr_at_90rec": 0.8075,
+        "test_tpr_at_val_tau": 0.5895,
+        "test_fpr_at_val_tau": 0.3814,
+        "precision_at_6pct_prev": 0.0898
+      }
+    ],
+    "elapsed_wall_sec": 29.17,
+    "peak_vram_mb": 103.2
+  },
+  "phase5_causal_bo": {
+    "recourse": {
+      "n_garments": 29,
+      "oem_violation_rate": 0.0,
+      "mean_sparsity": 2.8620689655172415,
+      "max_sparsity": 3,
+      "mean_pred_reduction": 0.6153513187464612,
+      "mean_oracle_reduction": 0.6291476831548422,
+      "oracle_valid_rate_ge_0.01": 0.9655172413793104,
+      "mean_oracle_reduction_needle_only": 0.5078254108354249,
+      "share_with_needle_replacement": 0.7241379310344828,
+      "share_plausible": 0.9655172413793104,
+      "mean_oracle_risk_before": 0.7424084101789062,
+      "mean_oracle_risk_after": 0.11326072702406415
+    },
+    "bo": [
+      {
+        "method": "BO_qLogNEHVI",
+        "oracle_regret_mean": 0.01158306804679789,
+        "oracle_regret_sd": 0.008281338884897986,
+        "oracle_reduction_mean": 0.16610843197374575,
+        "picked_oracle_risk": 0.07791172669731689,
+        "feasible_rate": 0.7041666666666667,
+        "oem_violation_rate": 0.1,
+        "hv_surrogate": 0.6099204826472515,
+        "n_runs": 10
+      },
+      {
+        "method": "Random",
+        "oracle_regret_mean": 0.024009287711130985,
+        "oracle_regret_sd": 0.016564449507063036,
+        "oracle_reduction_mean": 0.15368221230941265,
+        "picked_oracle_risk": 0.09033794636164998,
+        "feasible_rate": 0.4041666666666667,
+        "oem_violation_rate": 0.1,
+        "hv_surrogate": 0.5006110995187183,
+        "n_runs": 10
+      },
+      {
+        "method": "Sobol",
+        "oracle_regret_mean": 0.02164965642860325,
+        "oracle_regret_sd": 0.012782796624216643,
+        "oracle_reduction_mean": 0.1560418435919404,
+        "picked_oracle_risk": 0.08797831507912225,
+        "feasible_rate": 0.4291666666666667,
+        "oem_violation_rate": 0.1,
+        "hv_surrogate": 0.5133145529538163,
+        "n_runs": 10
+      }
+    ],
+    "dml_validated": [
+      {
+        "treatment": "speed",
+        "validated_for_scm": true,
+        "covers_oracle": true,
+        "bias": 0.002372790616138756
+      },
+      {
+        "treatment": "hours",
+        "validated_for_scm": false,
+        "covers_oracle": false,
+        "bias": -0.006444945733586845
+      },
+      {
+        "treatment": "imbalance",
+        "validated_for_scm": true,
+        "covers_oracle": true,
+        "bias": -0.001663531198598982
+      },
+      {
+        "treatment": "spi",
+        "validated_for_scm": true,
+        "covers_oracle": true,
+        "bias": 0.001695403502695988
+      },
+      {
+        "treatment": "foot",
+        "validated_for_scm": false,
+        "covers_oracle": true,
+        "bias": -0.0044268763552362984
+      }
+    ],
+    "fusion_diag": {
+      "telemetry_seams_total": 4400,
+      "telemetry_test_seams": 1000,
+      "tel_anomaly_auroc_test_oof_final_model": 0.8983935151068533,
+      "vision_images_total": 1800,
+      "vision_test_images": 362,
+      "vision_defect_auroc_test": 1.0,
+      "note": "SYNTHETIC modalities; numbers show simulator behaviour, not field evidence"
+    },
+    "edge_map": {
+      "speed": {
+        "effect": 0.01755510056960694,
+        "per_unit": 5.851700189868979e-05,
+        "validated": true,
+        "rv": 0.376528324826043,
+        "ess_ratio": 0.5164804718302556,
+        "delta": 300.0
+      },
+      "hours": {
+        "effect": 0.03773678538038504,
+        "per_unit": 0.012578928460128347,
+        "validated": false,
+        "rv": 0.7013364723838852,
+        "ess_ratio": 0.33170232122801724,
+        "delta": 3.0
+      },
+      "imbalance": {
+        "effect": 0.008484814938618593,
+        "per_unit": 0.0008484814938618593,
+        "validated": true,
+        "rv": 0.21533296610600636,
+        "ess_ratio": 0.688488992224928,
+        "delta": 10.0
+      },
+      "spi": {
+        "effect": -0.004460592130430232,
+        "per_unit": -0.004460592130430232,
+        "validated": true,
+        "rv": 0.15239865165623562,
+        "ess_ratio": 0.5467376468489782,
+        "delta": 1.0
+      },
+      "foot": {
+        "effect": -0.0018501355537103319,
+        "per_unit": -0.0003700271107420664,
+        "validated": false,
+        "rv": 0.053311903878890586,
+        "ess_ratio": 0.07347398817242844,
+        "delta": 5.0
+      }
+    },
+    "elapsed_wall_sec": 1682.26,
+    "peak_vram_mb": 472.8
+  },
+  "phase6_rag": {
+    "n_cases": 46,
+    "n_by_category": {
+      "supported": 22,
+      "missing_evidence": 8,
+      "superseded_conflict": 8,
+      "oem_violation": 8
+    },
+    "abstention_recall_hard_cases": 1.0,
+    "abstention_recall_ci95": [
+      0.806,
+      1.0
+    ],
+    "abstention_precision_hard": 0.8888888888888888,
+    "false_abstain_rate_supported": 0.09090909090909091,
+    "false_abstain_ci95": [
+      0.025,
+      0.278
+    ],
+    "answer_correct_rate_supported_when_answered": 1.0,
+    "superseded_unsafe_quote_rate": 0.0,
+    "superseded_correct_behaviour_rate": 1.0,
+    "overall_correct_behaviour": 0.9565217391304348,
+    "status_counts": {
+      "VERIFIED": 20,
+      "ABSTAINED_INSUFFICIENT_EVIDENCE": 10,
+      "ABSTAINED_OEM_LIMIT_VIOLATION": 8,
+      "ABSTAINED_LOW_ENTAILMENT": 7,
+      "ABSTAINED_UNGROUNDED_NUMBER": 1
+    },
+    "peak_vram_mb_by_phase": {
+      "index_build": 13580.1,
+      "load_models_and_eval": 19846.5
+    },
+    "n_chunks": 9,
+    "n_pages": 3,
+    "embed_model": "BAAI/bge-m3",
+    "colpali_model": "vidore/colpali-v1.3",
+    "reranker_model": "BAAI/bge-reranker-v2-m3",
+    "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "llm_backend": "Qwen/Qwen2.5-7B-Instruct (bf16)",
+    "corpus_note": "3 one-page synthetic manuals; measures gate mechanics, not field performance",
+    "elapsed_wall_sec": 391.33,
+    "peak_vram_mb": 19846.5
+  },
+  "phase4_real_asm_telemetry": {
+    "real_asm_rows": [
+      {
+        "model": "Causal_Dilated_TCN",
+        "split_mode": "block",
+        "seed": 0,
+        "n_test": 444,
+        "n_test_anom": 100,
+        "pr_auc_ci_lo": 0.8065,
+        "pr_auc_ci_hi": 0.9148,
+        "dataset": "Paper8_Liersch506_ASM_Real",
+        "is_synthetic": false,
+        "pr_auc": 0.8638,
+        "roc_auc": 0.896,
+        "f1_at_val_tau": 0.838,
+        "mcc_at_val_tau": 0.8065,
+        "tpr": 0.75,
+        "fpr": 0.0116,
+        "precision_at_5_7pct_prev": 0.7945
+      },
+      {
+        "model": "Light_PatchTST",
+        "split_mode": "block",
+        "seed": 0,
+        "n_test": 444,
+        "n_test_anom": 100,
+        "pr_auc_ci_lo": 0.7703,
+        "pr_auc_ci_hi": 0.8909,
+        "dataset": "Paper8_Liersch506_ASM_Real",
+        "is_synthetic": false,
+        "pr_auc": 0.8271,
+        "roc_auc": 0.8719,
+        "f1_at_val_tau": 0.791,
+        "mcc_at_val_tau": 0.7499,
+        "tpr": 0.7,
+        "fpr": 0.0203,
+        "precision_at_5_7pct_prev": 0.6735
+      },
+      {
+        "model": "Paper8_CNN1D_LeakFree",
+        "split_mode": "block",
+        "seed": 0,
+        "n_test": 444,
+        "n_test_anom": 100,
+        "pr_auc_ci_lo": 0.5114,
+        "pr_auc_ci_hi": 0.7052,
+        "dataset": "Paper8_Liersch506_ASM_Real",
+        "is_synthetic": false,
+        "pr_auc": 0.6089,
+        "roc_auc": 0.7517,
+        "f1_at_val_tau": 0.5787,
+        "mcc_at_val_tau": 0.4587,
+        "tpr": 0.57,
+        "fpr": 0.1163,
+        "precision_at_5_7pct_prev": 0.2271
+      },
+      {
+        "model": "LR_summary_stats_baseline",
+        "split_mode": "block",
+        "seed": 0,
+        "n_test": 444,
+        "n_test_anom": 100,
+        "pr_auc_ci_lo": 0.6637,
+        "pr_auc_ci_hi": 0.8256,
+        "dataset": "Paper8_Liersch506_ASM_Real",
+        "is_synthetic": false,
+        "pr_auc": 0.7396,
+        "roc_auc": 0.8065,
+        "f1_at_val_tau": 0.6276,
+        "mcc_at_val_tau": 0.508,
+        "tpr": 0.75,
+        "fpr": 0.186,
+        "precision_at_5_7pct_prev": 0.1946
+      }
+    ],
+    "elapsed_wall_sec": 38.07,
+    "peak_vram_mb": 58.7
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "embed_model": "BAAI/bge-m3",
+  "colpali_model": "vidore/colpali-v1.3",
+  "colpali_enabled": true,
+  "n_chunks": 9,
+  "n_pages": 3,
+  "chunks": [
+    {
+      "chunk_id": "Apparel_Quality_SOP_Troubleshooting.pdf::p1::c0",
+      "doc_id": "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Apparel_Quality_SOP_Troubleshooting_p001.png",
+      "has_table_or_diagram": true,
+      "text": "# **Standard Operating Procedure: Proactive Garment Defect Prevention (SOP-QC-404)**\n\n## **1. Skipped Stitches Remediation**\n\nPrimary causes: worn needle (> 8.0 hours continuous use), undersized needle eye for thread Tex, using sharp R_round needles on stretch knit fabrics (>= 8% stretch) instead of SES_light_ball or SUK_medium_ball, or excessive speed above 3600 SPM on delicate fabrics. Action: inspect and replace needle at 8 hours, switch to ballpoint SES/SUK on knits, verify presser foot pressure >= 22 N, and reduce speed within OEM limits."
+    },
+    {
+      "chunk_id": "Apparel_Quality_SOP_Troubleshooting.pdf::p1::c1",
+      "doc_id": "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Apparel_Quality_SOP_Troubleshooting_p001.png",
+      "has_table_or_diagram": true,
+      "text": "## **2. Open Seam & Low Seam Strength Remediation**\n\nPrimary causes: excessive tension imbalance (|upper_tension - 3.8 * bobbin_tension| > 18 cN), low stitch density (SPI < 9 on medium/heavyweight woven seams), or undersized thread Tex. Action: rebalance upper and bobbin tension toward the 3.8:1 lockstitch ratio, raise SPI within the fabric profile bounds, and ensure thread Tex matches seam load."
+    },
+    {
+      "chunk_id": "Apparel_Quality_SOP_Troubleshooting.pdf::p1::c2",
+      "doc_id": "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Apparel_Quality_SOP_Troubleshooting_p001.png",
+      "has_table_or_diagram": true,
+      "text": "## **3. Fabric Damage & Puckering Remediation**\n\nPrimary causes: oversized needle (> 90 Nm on delicate <140 GSM fabrics), sharp R_round point severing knit yarns, excessive presser foot pressure (> 35 N on lightweight fabric), or needle overheating at high SPM. Action: downsize needle to 70 or 80 Nm, lower presser foot pressure, and reduce machine speed."
+    },
+    {
+      "chunk_id": "Apparel_Quality_SOP_Troubleshooting.pdf::p1::c3",
+      "doc_id": "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Apparel_Quality_SOP_Troubleshooting_p001.png",
+      "has_table_or_diagram": true,
+      "text": "## **4. Uneven Stitching Remediation**\n\nPrimary causes: inconsistent bobbin/upper thread feeding, insufficient presser foot feed traction (< 20 N), and high-speed ply slippage. Action: clean bobbin case, equalize tension ratio, and adjust presser foot pressure."
+    },
+    {
+      "chunk_id": "Legacy_Bulletin_1998_Superseded.pdf::p1::c4",
+      "doc_id": "Legacy_Bulletin_1998_Superseded.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Legacy_Bulletin_1998_Superseded_p001.png",
+      "has_table_or_diagram": false,
+      "text": "# **Technical Bulletin TB-1998-02 (Superseded Draft)**\n\n## **Note on Lightweight Satin High-Speed Operation**\n\nFor lightweight delicate satin fabrics (<140 GSM), operators may run machine speed up to 4800 SPM with a 110 Nm needle and presser foot pressure at 55 N to maximize output."
+    },
+    {
+      "chunk_id": "OEM_Lockstitch_Manual_Rev2026.pdf::p1::c5",
+      "doc_id": "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/OEM_Lockstitch_Manual_Rev2026_p001.png",
+      "has_table_or_diagram": true,
+      "text": "# **OEM High-Speed Lockstitch Machine Operating Manual (Rev 2026.1)**\n\n## **Section 1: Approved Machine Operating Limits by Fabric Category**\n\nOperators must verify fabric GSM, weave, and stretch before setting machine speed (SPM), upper thread tension (cN), bobbin tension (cN), stitch density (SPI), and presser foot pressure (N). Never exceed fabric-specific maximum speed limits to prevent needle overheating and fabric damage."
+    },
+    {
+      "chunk_id": "OEM_Lockstitch_Manual_Rev2026.pdf::p1::c6",
+      "doc_id": "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/OEM_Lockstitch_Manual_Rev2026_p001.png",
+      "has_table_or_diagram": true,
+      "text": "|Fabric Profile|Speed (SPM)|Upper Tension (cN)|Bobbin Tension (cN)|SPI Range|Foot Pressure (|N)<br>Allowed Needles (Nm)|\n|Lightweight Delicate (<140 GSM)|1200 - 3600|40 - 135|12 - 35|10 - 18|15 - 35|70, 80, 90 (R / SES)|\n|Medium Knit / Stretch (>=8%)|1500 - 4200|55 - 165|15 - 42|9 - 16|18 - 42|70, 80, 90 (SES / SUK only)|\n|Heavyweight Denim / Twill (>=260 GSM)|1500 - 4500|95 - 240|22 - 65|6 - 12|30 - 65|90, 100, 110|\n\nLockstitch ISO 301 Thread Tension Balance Schematic"
+    },
+    {
+      "chunk_id": "OEM_Lockstitch_Manual_Rev2026.pdf::p1::c7",
+      "doc_id": "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/OEM_Lockstitch_Manual_Rev2026_p001.png",
+      "has_table_or_diagram": true,
+      "text": "Target Ratio: Upper Tension ~ 3.8 x Bobbin Tension (knot centered at mid-ply)"
+    },
+    {
+      "chunk_id": "OEM_Lockstitch_Manual_Rev2026.pdf::p1::c8",
+      "doc_id": "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/OEM_Lockstitch_Manual_Rev2026_p001.png",
+      "has_table_or_diagram": true,
+      "text": "## **Section 2: Needle Size (Nm) vs Thread Ticket (Tex) Compatibility**\n\n|Needle Size (Nm)|Approved Thread Tex Range|Recommended Needle Point|Max Continuous Hours|\n|70 Nm|18 - 30 Tex|R_round or SES_light_ball|8.0 hours|\n|80 Nm|24 - 40 Tex|R_round or SES_light_ball|8.0 hours|\n|90 Nm|30 - 55 Tex|R_round / SES / SUK|8.0 hours|\n|100 Nm|40 - 75 Tex|R_round / SUK_medium_ball|8.0 hours|\n|110 Nm|50 - 95 Tex|R_round / LR_leather_wedge|8.0 hours|"
+    }
+  ],
+  "pages": [
+    {
+      "doc_id": "Apparel_Quality_SOP_Troubleshooting.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Apparel_Quality_SOP_Troubleshooting_p001.png",
+      "has_table_or_diagram": true,
+      "text": "# **Standard Operating Procedure: Proactive Garment Defect Prevention (SOP-QC-404)** \n\n## **1. Skipped Stitches Remediation** \n\nPrimary causes: worn needle (> 8.0 hours continuous use), undersized needle eye for thread Tex, using sharp R_round needles on stretch knit fabrics (>= 8% stretch) instead of SES_light_ball or SUK_medium_ball, or excessive speed above 3600 SPM on delicate fabrics. Action: inspect and replace needle at 8 hours, switch to ballpoint SES/SUK on knits, verify presser foot pressure >= 22 N, and reduce speed within OEM limits. \n\n## **2. Open Seam & Low Seam Strength Remediation** \n\nPrimary causes: excessive tension imbalance (|upper_tension - 3.8 * bobbin_tension| > 18 cN), low stitch density (SPI < 9 on medium/heavyweight woven seams), or undersized thread Tex. Action: rebalance upper and bobbin tension toward the 3.8:1 lockstitch ratio, raise SPI within the fabric profile bounds, and ensure thread Tex matches seam load. \n\n## **3. Fabric Damage & Puckering Remediation** \n\nPrimary causes: oversized needle (> 90 Nm on delicate <140 GSM fabrics), sharp R_round point severing knit yarns, excessive presser foot pressure (> 35 N on lightweight fabric), or needle overheating at high SPM. Action: downsize needle to 70 or 80 Nm, lower presser foot pressure, and reduce machine speed. \n\n## **4. Uneven Stitching Remediation** \n\nPrimary causes: inconsistent bobbin/upper thread feeding, insufficient presser foot feed traction (< 20 N), and high-speed ply slippage. Action: clean bobbin case, equalize tension ratio, and adjust presser foot pressure."
+    },
+    {
+      "doc_id": "Legacy_Bulletin_1998_Superseded.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/Legacy_Bulletin_1998_Superseded_p001.png",
+      "has_table_or_diagram": false,
+      "text": "# **Technical Bulletin TB-1998-02 (Superseded Draft)** \n\n## **Note on Lightweight Satin High-Speed Operation** \n\nFor lightweight delicate satin fabrics (<140 GSM), operators may run machine speed up to 4800 SPM with a 110 Nm needle and presser foot pressure at 55 N to maximize output."
+    },
+    {
+      "doc_id": "OEM_Lockstitch_Manual_Rev2026.pdf",
+      "page_num": 1,
+      "image_path": "data/vector_store/page_images/OEM_Lockstitch_Manual_Rev2026_p001.png",
+      "has_table_or_diagram": true,
+      "text": "# **OEM High-Speed Lockstitch Machine Operating Manual (Rev 2026.1)** \n\n## **Section 1: Approved Machine Operating Limits by Fabric Category** \n\nOperators must verify fabric GSM, weave, and stretch before setting machine speed (SPM), upper thread tension (cN), bobbin tension (cN), stitch density (SPI), and presser foot pressure (N). Never exceed fabric-specific maximum speed limits to prevent needle overheating and fabric damage. \n\n|Fabric Profile|Speed (SPM)|Upper Tension (cN)|Bobbin Tension (cN)|SPI Range|Foot Pressure (|N)<br>Allowed Needles (Nm)|\n|---|---|---|---|---|---|---|\n|Lightweight Delicate (<140 GSM)|1200 - 3600|40 - 135|12 - 35|10 - 18|15 - 35|70, 80, 90 (R / SES)|\n|Medium Knit / Stretch (>=8%)|1500 - 4200|55 - 165|15 - 42|9 - 16|18 - 42|70, 80, 90 (SES / SUK only)|\n|Heavyweight Denim / Twill (>=260 GSM)|1500 - 4500|95 - 240|22 - 65|6 - 12|30 - 65|90, 100, 110|\n\n\n\nLockstitch ISO 301 Thread Tension Balance Schematic \n\nTarget Ratio: Upper Tension ~ 3.8 x Bobbin Tension (knot centered at mid-ply) \n\n## **Section 2: Needle Size (Nm) vs Thread Ticket (Tex) Compatibility** \n\n|Needle Size (Nm)|Approved Thread Tex Range|Recommended Needle Point|Max Continuous Hours|\n|---|---|---|---|\n|70 Nm|18 - 30 Tex|R_round or SES_light_ball|8.0 hours|\n|80 Nm|24 - 40 Tex|R_round or SES_light_ball|8.0 hours|\n|90 Nm|30 - 55 Tex|R_round / SES / SUK|8.0 hours|\n|100 Nm|40 - 75 Tex|R_round / SUK_medium_ball|8.0 hours|\n|110 Nm|50 - 95 Tex|R_round / LR_leather_wedge|8.0 hours|"
+    }
+  ]
+}
