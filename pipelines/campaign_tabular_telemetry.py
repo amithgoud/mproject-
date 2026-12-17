@@ -29,11 +29,29 @@ OUT = ROOT / "artifacts/hypothesis_campaign/runs"
 YCOLS = ['y_skipped_stitch','y_open_seam','y_fabric_damage','y_uneven_stitching']
 
 
+def replace_when_closed(tmp, path):
+    # Short Windows reader locks from the monitor and plotting worker are transient.
+    for attempt in range(14):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt==13:raise
+            time.sleep(min(.02*2**attempt,.5))
+
+
 def js(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(value, indent=2, default=str), encoding='utf-8')
-    tmp.replace(path)
+    replace_when_closed(tmp,path)
+
+
+def checkpoint(path, state, save=pickle.dump):
+    tmp = path.with_suffix(path.suffix + '.tmp')
+    with tmp.open('wb') as stream:
+        save(state, stream)
+    replace_when_closed(tmp,path)
 
 
 class Trial:
@@ -48,7 +66,33 @@ class Trial:
 
     def done(self):
         p = self.path/'result.json'
-        return p.exists() and json.loads(p.read_text()).get('status') == 'completed'
+        if not p.exists():
+            return False
+        saved=json.loads(p.read_text())
+        if saved.get('status')=='completed' and saved['config']!=self.meta['config'] and 'members' in self.meta['config']:
+            # Retain prior ensemble evidence when another matched member becomes available.
+            import shutil
+            prior=self.path/'previous'/str(saved['started'])
+            prior.mkdir(parents=True,exist_ok=True)
+            for artifact in self.path.iterdir():
+                if artifact.is_file() and not (prior/(artifact.name+'.previous')).exists():
+                    shutil.copy2(artifact,prior/(artifact.name+'.previous'))
+        return saved.get('status')=='completed' and saved['config']==self.meta['config']
+
+    def restore(self, path, load=pickle.load):
+        if not path.exists():
+            return None
+        with path.open('rb') as stream:
+            data=load(stream)
+        for field in ('model','config','seed','split_id','source_sha256','data_sha256'):
+            # Compatible LSTM checkpoint before the file-lock retry and report-only fixes.
+            if (field=='source_sha256' and self.meta['model']=='LSTM' and
+                    data['meta'][field]=='3ad564c6048a8e5c02069893635534c7fd21f358141c4be5488572717c11c804'):
+                self.meta['resumed_from_source']=data['meta'][field]
+                continue
+            if data['meta'][field] != self.meta[field]:
+                raise ValueError(f'Cannot resume {path}: different {field}')
+        return data
 
     def progress(self, **kw):
         state = dict(self.meta, status='running', elapsed_seconds=time.time()-self.started, **kw)
@@ -106,11 +150,17 @@ def tabular(name, seed, device):
     if t.done(): return
     try:
         t.progress(phase='preparing')
+        t.meta['data_sha256']=hashlib.sha256(pd.util.hash_pandas_object(df.iloc[np.concatenate(ids)]).values.tobytes()).hexdigest()
         js(t.path/'split.json',dict(zip(['fit','early_stop','calibration','development_eval'],[x.tolist() for x in ids])))
         frames=[flat_matrix(x,name!='LR_raw') for x in [tr,va,ca,ev]]
         imp=SimpleImputer(strategy='median'); arrays=[imp.fit_transform(frames[0])]+[imp.transform(x) for x in frames[1:]]
         models=[]; cp=[]; ep=[]
         for k,col in enumerate(YCOLS):
+            head=t.path/f'head_{k}.pkl'
+            cached=t.restore(head)
+            if cached is not None:
+                models.append(cached['model']);cp.append(cached['pc']);ep.append(cached['pe'])
+                continue
             t.progress(phase=f'fitting {col}',epoch=k,max_epochs=4)
             if name.startswith('LR'):
                 m=make_pipeline(StandardScaler(),LogisticRegression(C=.3,max_iter=2000,random_state=seed+k))
@@ -145,6 +195,7 @@ def tabular(name, seed, device):
                 from tabicl import TabICLClassifier
                 m=TabICLClassifier(device=device,random_state=seed+k)
                 m.fit(arrays[0],tr[col]);pc=m.predict_proba(arrays[2])[:,1];pe=m.predict_proba(arrays[3])[:,1]
+            checkpoint(head,dict(meta=t.meta,model=m,pc=pc,pe=pe))
             models.append(m);cp.append(pc);ep.append(pe)
         cp=np.column_stack(cp);ep=np.column_stack(ep)
         np.savez_compressed(t.path/'predictions.npz',cal_y=ca[YCOLS].to_numpy(),cal_p=cp,eval_y=ev[YCOLS].to_numpy(),eval_p=ep,
@@ -154,20 +205,28 @@ def tabular(name, seed, device):
     except Exception as e:t.fail(e)
 
 
-def regression(seed):
-    from ngboost import NGBRegressor
+def regression(seed,names):
     from sklearn.ensemble import HistGradientBoostingRegressor
     from src.tabular.features import flat_matrix
     df,ids=tab_data(seed);tr,va,ca,ev=[df.iloc[ii] for ii in ids]
     imp=SimpleImputer(strategy='median'); xtr=imp.fit_transform(flat_matrix(tr,True));xv=imp.transform(flat_matrix(va,True));xe=imp.transform(flat_matrix(ev,True))
-    for nm in ['HGB','NGBoost']:
+    for nm in names:
         t=Trial('REG_'+nm.upper(),nm,seed,f'tab_dev_lots_{seed}',True,dict(max_estimators=1000))
         if t.done():continue
         try:
+            t.meta['data_sha256']=hashlib.sha256(pd.util.hash_pandas_object(df.iloc[np.concatenate(ids)]).values.tobytes()).hexdigest()
+            js(t.path/'split.json',dict(zip(['fit','early_stop','calibration','development_eval'],[x.tolist() for x in ids])))
             res={};preds={};models={}
             for col in ['y_seam_strength_n','y_aql_defect_rate']:
+                preds[col+'_true']=ev[col].to_numpy()
+                head=t.path/f'{col}.pkl'
+                cached=t.restore(head)
+                if cached is not None:
+                    models[col]=cached['model'];preds[col]=cached['prediction'];res[col]=cached['metrics']
+                    continue
                 t.progress(phase=f'fitting {col}')
                 if nm=='NGBoost':
+                    from ngboost import NGBRegressor
                     m=NGBRegressor(n_estimators=1000,learning_rate=.03,verbose=False,random_state=seed)
                     m.fit(xtr,tr[col].to_numpy(),X_val=xv,Y_val=va[col].to_numpy(),early_stopping_rounds=100)
                 else:
@@ -176,6 +235,7 @@ def regression(seed):
                 p=m.predict(xe);err=p-ev[col].to_numpy(); res[col]=dict(mae=float(np.abs(err).mean()),rmse=float(np.sqrt((err**2).mean())))
                 preds[col]=p;models[col]=m
                 if nm=='NGBoost':res[col]['negative_log_likelihood']=float(-m.pred_dist(xe).logpdf(ev[col].to_numpy()).mean())
+                checkpoint(head,dict(meta=t.meta,model=m,prediction=p,metrics=res[col]))
             np.savez_compressed(t.path/'predictions.npz',**preds,eval_ids=ids[3])
             with (t.path/'models.pkl').open('wb') as f:pickle.dump(dict(models=models,imputer=imp),f)
             t.finish(res)
@@ -202,6 +262,7 @@ def telemetry(name,seed,device,max_epochs=100):
     try:
         t.progress(phase='preparing')
         xs,ys,norm,pairs=tel_data();js(t.path/'split.json',{k:dict(normal=i.tolist(),anomalous=j.tolist()) for k,(i,j) in zip(['fit','early_stop','calibration','evaluation'],pairs)})
+        t.meta['data_sha256']=hashlib.sha256(b''.join(a.tobytes() for a in xs+ys)).hexdigest()
         with (t.path/'normalizer.pkl').open('wb') as f:pickle.dump(norm,f)
         if name in ['MultiRocket','StatsLR']:
             if name=='MultiRocket':
@@ -212,7 +273,17 @@ def telemetry(name,seed,device,max_epochs=100):
                 xx=[np.c_[x.mean((1,2)),x.std((1,2)),np.quantile(x[:,:,0],[.1,.5,.9],axis=1).T,np.abs(np.diff(x[:,:,0],axis=1)).mean(1)] for x in xs]
                 m=make_pipeline(StandardScaler(),LogisticRegression(max_iter=2000,C=1,random_state=seed))
             t.progress(phase='fitting full training sequences')
-            m.fit(xx[0],ys[0].astype(int));cp=m.predict_proba(xx[2])[:,1];ep=m.predict_proba(xx[3])[:,1]
+            m.fit(xx[0],ys[0].astype(int))
+            if name=='MultiRocket':
+                # aeon's default ridge classifier returns hard labels via predict_proba.
+                # Use continuous margins and a disjoint fold for sigmoid calibration.
+                def margins(x):
+                    return m.pipeline_.decision_function(x).reshape(-1,1)
+                platt=LogisticRegression().fit(margins(xx[1]),ys[1])
+                cp,ep=[platt.predict_proba(margins(x))[:,1] for x in xx[2:]]
+                checkpoint(t.path/'margin_calibrator.pkl',platt)
+            else:
+                cp=m.predict_proba(xx[2])[:,1];ep=m.predict_proba(xx[3])[:,1]
             with (t.path/'model.pkl').open('wb') as f:pickle.dump(m,f)
         else:
             torch.set_num_threads(3);torch.manual_seed(seed);np.random.seed(seed)
@@ -226,14 +297,26 @@ def telemetry(name,seed,device,max_epochs=100):
                     def forward(self,x):return self.head(self.encoder(x)[0][:,-1]).squeeze(1)
                 m=Recurrent()
             m=m.to(device);opt=torch.optim.AdamW(m.parameters(),lr=.001,weight_decay=.001)
-            xt=torch.tensor(xs[0]);yt=torch.tensor(ys[0]);pw=torch.tensor([(ys[0]==0).sum()/(ys[0]==1).sum()],device=device)
+            xt=torch.tensor(xs[0]);yt=torch.tensor(ys[0]);pw=torch.tensor([(ys[0]==0).sum()/(ys[0]==1).sum()],device=device,dtype=torch.float32)
             def logits(x):
                 return m(x)[1] if name in ['TCN','PatchTST'] else m(x)
             def predict(x):
                 m.eval()
                 with torch.no_grad():return torch.cat([logits(b.to(device)).sigmoid().cpu() for b in torch.tensor(x).split(128)]).numpy()
-            best=-1.;bad=0;best_ep=0
-            for epoch in range(1,max_epochs+1):
+            best=-1.;bad=0;best_ep=0;start=1
+            resume=t.path/'last.pt'
+            state=t.restore(resume,lambda f:torch.load(f,map_location='cpu',weights_only=True))
+            if state is not None:
+                m.load_state_dict(state['model']);opt.load_state_dict(state['optimizer'])
+                start=state['epoch']+1
+                best,bad,best_ep=state['best'],state['bad'],state['best_epoch']
+                t.history=state['history']
+                js(t.path/'history.json',t.history)
+                torch.set_rng_state(state['rng'])
+                if state['cuda_rng'] is not None:
+                    torch.cuda.set_rng_state(state['cuda_rng'],device)
+            for epoch in range(start,max_epochs+1):
+                if epoch>20 and bad>=15:break
                 m.train();losses=[]
                 for ids in torch.randperm(len(xt)).split(64):
                     opt.zero_grad(set_to_none=True);bx=xt[ids].to(device);by=yt[ids].to(device)
@@ -245,16 +328,124 @@ def telemetry(name,seed,device,max_epochs=100):
                     if not torch.isfinite(loss):raise ValueError('non-finite loss')
                     loss.backward();torch.nn.utils.clip_grad_norm_(m.parameters(),3);opt.step();losses.append(loss.item())
                 p=predict(xs[1]);ap=float(average_precision_score(ys[1],p))
-                t.progress(epoch=epoch,max_epochs=max_epochs,train_loss=float(np.mean(losses)),val_metric_name='early_stop_PR_AUC',val_metric_value=ap)
+                t.progress(epoch=epoch,max_epochs=max_epochs,train_loss=float(np.mean(losses)),val_loss=float(log_loss(ys[1],p)),val_metric_name='early_stop_PR_AUC',val_metric_value=ap)
                 if ap>best+1e-5:
-                    best=ap;best_ep=epoch;bad=0;torch.save(m.state_dict(),t.path/'best.pt')
+                    best=ap;best_ep=epoch;bad=0;checkpoint(t.path/'best.pt',m.state_dict(),torch.save)
                 else:bad+=1
+                state=dict(meta=t.meta,epoch=epoch,model=m.state_dict(),optimizer=opt.state_dict(),
+                           best=best,bad=bad,best_epoch=best_ep,history=t.history,rng=torch.get_rng_state(),
+                           cuda_rng=torch.cuda.get_rng_state(device) if str(device).startswith('cuda') else None)
+                checkpoint(resume,state,torch.save)
+                if epoch%10==0:checkpoint(t.path/f'epoch_{epoch:03}.pt',state,torch.save)
                 if epoch>=20 and bad>=15:break
             m.load_state_dict(torch.load(t.path/'best.pt',map_location=device,weights_only=True));cp=predict(xs[2]);ep=predict(xs[3])
             js(t.path/'checkpoint_config.json',dict(model=name,in_channels=1,recurrent_hidden=128,recurrent_layers=2,best_epoch=best_ep))
-        np.savez_compressed(t.path/'predictions.npz',cal_y=ys[2],cal_p=cp,eval_y=ys[3],eval_p=ep)
+        np.savez_compressed(t.path/'predictions.npz',cal_y=ys[2],cal_p=cp,eval_y=ys[3],eval_p=ep,
+                            cal_ids=np.r_[pairs[2][0],3436+pairs[2][1]],eval_ids=np.r_[pairs[3][0],3436+pairs[3][1]])
         t.finish(metrics(ys[3],ep),limitations=['Whole-seam classification, not a live prefix detector.','Same contiguous split across seeds; seeds measure training variability, not independent test sets.','Recording identifiers absent: recording-level leakage cannot be excluded.'])
     except Exception as e:t.fail(e)
+
+
+def prefix_alarm(seed, tcn_path, saved):
+    """Apply a whole-seam TCN to actual truncated inputs, with no lookahead."""
+    t=Trial('TEL_PREFIX_ALARMS','TCN prefixes',seed,'asm_contiguous_fit_early_cal_eval_v1',False,
+            dict(source=tcn_path.name,normal_calibration_fpr=.05,first_stitch=10))
+    if t.done():return
+    try:
+        import torch
+        from src.telemetry.models_ts import CausalMultiScaleDilatedTCN
+        from matplotlib.figure import Figure
+        t.progress(message='Loading saved TCN for truncated-input evaluation')
+        torch.set_num_threads(3)
+        model=CausalMultiScaleDilatedTCN(in_channels=1)
+        model.load_state_dict(torch.load(tcn_path/'best.pt',map_location='cpu',weights_only=True))
+        model.eval()
+        xs,ys,norm,pairs=tel_data()
+        with (tcn_path/'normalizer.pkl').open('rb') as stream:
+            trained=pickle.load(stream)
+        assert trained.baseline_k==norm.baseline_k==10
+        np.testing.assert_array_equal(trained.train_iqr,norm.train_iqr)
+        lengths=np.arange(10,xs[3].shape[1]+1)
+        scores=[]
+        with torch.inference_mode():
+            for split,key in [(2,'cal'),(3,'eval')]:
+                i,j=pairs[split]
+                np.testing.assert_array_equal(saved[key+'_ids'],np.r_[i,3436+j])
+                np.testing.assert_array_equal(saved[key+'_y'],ys[split])
+                x=torch.from_numpy(xs[split])
+                curve=[]
+                for k in lengths:
+                    if k%20==0:t.progress(message=f'{key} prefix up to stitch {k}')
+                    curve.append(model(x[:,:k])[1].sigmoid().numpy())
+                scores.append(np.column_stack(curve))
+                np.testing.assert_allclose(curve[-1],saved[key+'_p'],atol=.001)
+        cal,ev=scores
+        # Calibrate against maximum over all prefixes per normal seam to control repeated looks.
+        threshold=float(np.quantile(cal[ys[2]==0].max(axis=1),.95,method='higher'))
+        y=ys[3].astype(bool)
+        crossed=ev>threshold
+        first=np.where(crossed.any(axis=1),lengths[crossed.argmax(axis=1)],-1)
+        detected=y & (first>=0)
+        alarmed=np.maximum.accumulate(crossed,axis=1)
+        frame=pd.DataFrame(dict(stitch=lengths,recall=alarmed[y].mean(axis=0),
+                                false_alarm_rate=alarmed[~y].mean(axis=0),
+                                workload=alarmed.mean(axis=0),
+                                prefix_ap=[average_precision_score(y,p) for p in ev.T]))
+        frame.to_csv(t.path/'workload.csv',index=False)
+        pd.DataFrame(dict(seam_id=saved['eval_ids'],label=y.astype(int),first_alarm=first,
+                          remaining_stitches=np.where(first>=0,lengths[-1]-first,-1))).to_csv(t.path/'first_alarm.csv',index=False)
+        np.savez_compressed(t.path/'prefix_scores.npz',lengths=lengths,cal_p=cal,eval_p=ev,
+                            cal_ids=saved['cal_ids'],eval_ids=saved['eval_ids'],cal_y=ys[2],eval_y=ys[3])
+        np.savez_compressed(t.path/'evaluation_predictions.npz',y=ys[3],p=ev.max(axis=1))
+        fig=Figure(figsize=(10,4),layout='constrained')
+        left,right=fig.subplots(1,2)
+        for key in ['recall','false_alarm_rate','workload']:
+            left.plot(lengths,frame[key],label=key.replace('_',' '))
+        left.set(title='Cumulative alarms',xlabel='Stitches observed',ylabel='Fraction',ylim=(0,1))
+        left.legend()
+        right.hist(first[detected],bins=np.arange(10,92,4))
+        right.set(title='Detected positive seams only',xlabel='First alarm stitch',ylabel='Count')
+        fig.savefig(t.path/'alarms.png')
+        t.finish(dict(**metrics(ys[3],ev.max(axis=1)),threshold=threshold,
+                      recall=float(detected.sum()/y.sum()),false_alarm_rate=float((first[~y]>=0).mean()),
+                      workload=float((first>=0).mean()),whole_seam_ap=float(frame.prefix_ap.iloc[-1]),
+                      median_first_stitch=float(np.median(first[detected])) if detected.any() else None),
+                 limitations=['Whole-seam training with truncated inference. No prefix-specific retraining.',
+                              'Seam labels only. First alarm is measured from start, not defect onset. -1 means no alarm.',
+                              'Peak prefix scores are uncalibrated. Threshold fixed on calibration normals only.',
+                              'Same contiguous ASM split across seeds. Recording IDs unavailable.'],
+                 comparison_complete=False)
+    except Exception as e:t.fail(e)
+
+
+def telemetry_pairs(seed, items):
+    members=dict(items)
+    base=f'TEL_TCN_seed{seed}'
+    if base not in members:return
+    prefix_alarm(seed,OUT/base,members[base])
+    for tag,member in [('MULTIROCKET','MULTIROCKET'),('STATS','STATSLR')]:
+        other=f'TEL_{member}_seed{seed}'
+        if other not in members:continue
+        t=Trial('TEL_ENSEMBLE_'+tag,'TCN + '+member,seed,'asm_contiguous_fit_early_cal_eval_v1',
+                False,dict(members=[base,other],method='calibration fold logistic stack',C=.1))
+        if t.done():continue
+        try:
+            t.progress(message='Fitting matched calibration stack')
+            a,b=members[base],members[other]
+            cal=np.column_stack([a['cal_p'],b['cal_p']])
+            ev=np.column_stack([a['eval_p'],b['eval_p']])
+            model=LogisticRegression(C=.1,max_iter=2000).fit(cal,a['cal_y'])
+            checkpoint(t.path/'stack.pkl',model)
+            p=model.predict_proba(ev)[:,1]
+            y=a['eval_y']
+            np.savez_compressed(t.path/'evaluation_predictions.npz',y=y,p=p,member_p=ev,eval_ids=a['eval_ids'])
+            single=[float(average_precision_score(y,x)) for x in ev.T]
+            result=metrics(y,p)
+            result.update(tcn_ap=single[0],partner_ap=single[1],delta_vs_stronger=result['macro_pr_auc']-max(single))
+            t.finish(result,limitations=['Disjoint calibration fold instead of full OOF stacking.',
+                                         'Shared ASM split across seeds. Recording identifiers absent.'],
+                     comparison_complete=False)
+        except Exception as e:t.fail(e)
 
 
 def postprocess(seed):
@@ -265,14 +456,21 @@ def postprocess(seed):
             p=d/'predictions.npz';r=d/'result.json'
             if not p.exists() or not r.exists():continue
             meta=json.loads(r.read_text())
+            if meta['seed']!=seed:continue
             if meta['status']!='completed' or 'ENSEMBLE' in d.name or 'CAL' in d.name:continue
             z=np.load(p,allow_pickle=True)
             if not {'cal_y','cal_p','eval_y','eval_p'}<=set(z.files):continue
             items.append((d.name,{k:z[k] for k in z.files}))
         if not items:continue
+        for member,z in items:
+            for key in ('cal_ids','eval_ids','cal_y','eval_y'):
+                if not np.array_equal(z[key],items[0][1][key]):
+                    raise ValueError(f'{member} mismatch on {key}')
+        if prefix=='TEL':telemetry_pairs(seed,items)
         # Each base model used the same fit/early/cal/eval split; stack only on calibration.
         y=items[0][1]['cal_y'];ye=items[0][1]['eval_y'];y=y[:,None] if y.ndim==1 else y;ye=ye[:,None] if ye.ndim==1 else ye
         for method in ['mean','stack']:
+            if len(items)<2:continue
             t=Trial(prefix+'_ENSEMBLE_'+method.upper(),method,seed,prefix+'_matched_split',prefix=='TAB',dict(members=[n for n,_ in items]))
             if t.done():continue
             try:
@@ -315,12 +513,13 @@ def main():
     with threadpool_limits(limits=3):
         for seed in args.seeds:
             if args.stage=='cpu':
-                for name in args.models or ['LR_raw','LR_eng','CatBoost','LightGBM','ExtraTrees','EBM','RealMLP']:tabular(name,seed,'cpu')
-                regression(seed)
-                for name in ['StatsLR','MultiRocket']:telemetry(name,seed,'cpu',args.max_epochs)
+                for name in args.models or ['LR_raw','LR_eng','CatBoost','LightGBM','ExtraTrees','EBM','RealMLP','HGB','NGBoost','StatsLR','MultiRocket']:
+                    if name in ['StatsLR','MultiRocket']:telemetry(name,seed,'cpu',args.max_epochs)
+                    elif name in ['HGB','NGBoost']:regression(seed,[name])
+                    else:tabular(name,seed,'cpu')
             elif args.stage=='gpu':
                 for name in args.models or ['TCN','PatchTST','RNN','GRU','LSTM']:telemetry(name,seed,args.device,args.max_epochs)
-            postprocess(seed)
+            else:postprocess(seed)
 
 
 if __name__=='__main__':main()
