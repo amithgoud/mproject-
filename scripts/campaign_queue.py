@@ -22,6 +22,13 @@ if '--handover' in sys.argv:
     if token.read_text()!='refresh campaign jobs':
         raise RuntimeError('Pause requested')
     token.unlink()
+elif '--continue' in sys.argv:
+    while True:
+        try:
+            msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
+            break
+        except PermissionError:
+            time.sleep(5)
 else:
     msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
 py=sys.executable
@@ -65,7 +72,20 @@ def inventory():
     if (root/'scripts/campaign_inventory.py').exists():
         execute([py,'scripts/campaign_inventory.py'],'inventory')
 
-plan=jobs
+research=[
+    ['reliability',other,'pipelines/campaign_reliability.py'],
+    ['fusion',py,'pipelines/campaign_fusion.py'],
+    ['rag',py,'pipelines/campaign_rag.py']]
+detectors=[j for j in jobs if j[2].endswith('campaign_detector.py')]
+tiles=['tiled',py,'pipelines/campaign_sahi.py']
+plan=jobs+research+[tiles]
+jobs=plan
+if '--research' in sys.argv:
+    jobs=research
+if '--continue' in sys.argv:
+    jobs=research+detectors+[tiles]
+if '--detectors' in sys.argv:
+    jobs=detectors+[tiles]
 if '--repair' in sys.argv:
     jobs=[
         ['retry_lstm',other,worker,'--stage','gpu','--models','LSTM','--seeds','11'],

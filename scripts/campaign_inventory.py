@@ -30,6 +30,13 @@ def read(path, default=None):
 
 
 def scope(script, args):
+    extensions={
+        'campaign_sahi.py':['VIS_SAHI'],
+        'campaign_rag.py':['RAG_STRUCTURED_CHUNKS','RAG_REVISIONS','RAG_TYPED_NUMBERS','RAG_ABSTENTION','RAG_CHECKER'],
+        'campaign_fusion.py':['FUSION_STACKING','FUSION_DROPOUT','FUSION_EMBRACENET'],
+        'campaign_reliability.py':['CAL_ADAPTIVE_CONFORMAL','XAI_ALE']}
+    if script in extensions:
+        return extensions[script]
     def option(name, default):
         return args[args.index(name)+1] if name in args else default
     if script == "campaign_vision.py":
@@ -125,7 +132,7 @@ def refresh():
     for x in registry:
         h = x["hypothesis_id"]
         first, later = attempts[h], retry[h]
-        plan = "blocked" if x["status"]=="blocked" else "scheduled" if scheduled[h] else "recorded" if first or later else "unimplemented in queue"
+        plan = "blocked" if x["status"]=="blocked" else "recorded" if first or later else "scheduled" if scheduled[h] else "unimplemented in queue"
         note = x.get("blocker") or notes.get(h, "")
         if h.startswith("TAB_ENSEMBLE_") and scheduled[h]:
             note = "Conditional holdout blend only. OOF comparison pending."

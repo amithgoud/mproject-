@@ -13,6 +13,10 @@ Under [artifacts/hypothesis_campaign](../artifacts/hypothesis_campaign/), campai
 
 ## Recovery
 
+The continuation queue uses `--continue` to wait for the previous writer, then run reliability, fusion, manual evidence diagnostics, the six detector trials and tiled evaluation. `--research` selects the first three stages and `--detectors` selects detectors and tiling only. The inventory marks a row recorded as soon as a trial status exists, including failed and running attempts. Consult the trial status column before counting completions.
+
+The separate milestone watcher in scripts/campaign_milestones.py previews without arguments. With explicit push authorization, `--watch-publish QUEUE_PID` follows only that queue. Each completed three-fold detector family and the final six tiled comparisons produce one new Markdown file under docs. It stops on branch or remote divergence, staged work, an existing target file, a queue change or a stale job. No weights, individual predictions or raw logs are included.
+
 Before restarting, verify that neither a queue nor a training child remains active. The queue takes an exclusive Windows file lock. Launch from the project root with `.\.venv\Scripts\python.exe scripts/campaign_queue.py`. It revisits the plan, skips completed trials where supported and resumes compatible local checkpoints. Preserve failed logs and incompatible runs before retrying. The internal handover option is for a controlled queue change only. A file named pause_after_job in the campaign directory requests a stop between jobs. A restart requires that pause request to be cleared first.
 
 For reporting only, use the same Python environment with scripts/campaign_plots.py --once, scripts/campaign_inventory.py --once or scripts/campaign_audit.py. Avoid duplicate report writers while the queue is active. Plots summarize development runs. Check that split IDs and populations match before drawing conclusions.
