@@ -1,5 +1,7 @@
 # SeamGuard-Omni
 
+Start with the [illustrated project guide](SEAMGUARD_PROJECT_GUIDE.md) for a walk-through of the six screens, data, models, research background, benchmarks and limitations.
+
 Garment sewing defect decision-support project with a Streamlit console, tabular risk models, telemetry and vision analysis, uncertainty estimation, causal analysis, and manual retrieval.
 
 The application provides advice and does not write to machines. Most evaluation data is synthetic; see [the handoff](docs/HANDOFF.md) for results and limitations.

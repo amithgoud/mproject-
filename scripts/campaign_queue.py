@@ -22,7 +22,7 @@ if '--handover' in sys.argv:
     if token.read_text()!='refresh campaign jobs':
         raise RuntimeError('Pause requested')
     token.unlink()
-elif '--continue' in sys.argv:
+elif '--continue' in sys.argv or '--pending' in sys.argv:
     while True:
         try:
             msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
@@ -86,6 +86,10 @@ if '--continue' in sys.argv:
     jobs=research+detectors+[tiles]
 if '--detectors' in sys.argv:
     jobs=detectors+[tiles]
+if '--pending' in sys.argv:
+    from campaign_extension import plan as extension_plan
+    jobs=extension_plan()
+    save('queue_extension.json',jobs)
 if '--repair' in sys.argv:
     jobs=[
         ['retry_lstm',other,worker,'--stage','gpu','--models','LSTM','--seeds','11'],
@@ -111,7 +115,12 @@ try:
             plot=execute([py,'scripts/campaign_plots.py','--watch'],'plots',True)
         state(f'{i}/{len(jobs)} {job}', 'Loading '+job)
         started=time.time()
-        code=execute(args,job)
+        try:
+            code=execute(args,job)
+        except OSError as exc:
+            code=-1
+            with (logs/(job+'.log')).open('a') as log:
+                print(repr(exc),file=log)
         failures=[p.parent.name for p in (base/'runs').glob('*/result.json')
                   if p.stat().st_mtime>=started and json.loads(p.read_text())['status']=='failed']
         if code or failures:

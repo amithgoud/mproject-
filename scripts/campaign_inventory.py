@@ -7,6 +7,7 @@ import io
 import json
 import os
 import time
+from campaign_extension import MAP, NOTES, VARIANTS, VISION
 
 BASE = Path(__file__).resolve().parents[1] / "artifacts/hypothesis_campaign"
 CPU = "LR_raw LR_eng CatBoost LightGBM ExtraTrees EBM RealMLP HGB NGBoost StatsLR MultiRocket".split()
@@ -30,6 +31,12 @@ def read(path, default=None):
 
 
 def scope(script, args):
+    if script=='campaign_vision_external.py':
+        return [VISION[args[args.index('--model')+1]]]
+    if script=='campaign_pending_tabular.py' and '--jobs' in args:
+        return [args[args.index('--jobs')+1]]
+    if script in MAP:
+        return MAP[script]
     extensions={
         'campaign_sahi.py':['VIS_SAHI'],
         'campaign_rag.py':['RAG_STRUCTURED_CHUNKS','RAG_REVISIONS','RAG_TYPED_NUMBERS','RAG_ABSTENTION','RAG_CHECKER'],
@@ -98,13 +105,14 @@ def refresh():
             key = "CAUSAL_FOREST" if label.endswith("_causal") else "RL_CONTEXTUAL_BANDIT"
             (retry if folder == "bandit_retry" else attempts)[key][folder + "/" + label] = state["status"]
     supplemental = []
+    missing = {}
     for run in sorted((BASE / "runs").glob("*")):
         paths = [p for p in (run/"progress.json", run/"result.json") if p.exists()]
         if not paths:
             continue
         state = read(max(paths, key=lambda p: p.stat().st_mtime_ns))
         trial = state.get("hypothesis_id", "")
-        keys = set(MEMBERS.get(trial, [trial])) & ids
+        keys = set(MEMBERS.get(trial, [VARIANTS.get(trial,trial)])) & ids
         if "_CAL_BETA_" in trial:
             keys.add("CAL_BETA")
         if (run / "risk_workload.csv").is_file():
@@ -113,6 +121,8 @@ def refresh():
             supplemental.append(run.name + " (" + state["status"] + ")")
         for key in keys:
             attempts[key][run.name] = state["status"]
+            if state['status']=='blocked':
+                missing[key]=str(state.get('blocker') or state.get('error') or 'See dependency manifest.')[:190]
 
     def summary(items):
         return ", ".join(f"{k} {v}" for k,v in sorted(Counter(items.values()).items()))
@@ -128,12 +138,16 @@ def refresh():
         "TEL_PREFIX_ALARMS": "Requires successful prefix-capable model runs.",
         "DATA_REAL_VISION": "Audit is a preparation step.",
     }
+    notes.update(NOTES)
     rows = []
     for x in registry:
         h = x["hypothesis_id"]
         first, later = attempts[h], retry[h]
         plan = "blocked" if x["status"]=="blocked" else "recorded" if first or later else "scheduled" if scheduled[h] else "unimplemented in queue"
         note = x.get("blocker") or notes.get(h, "")
+        if h in missing and set(first.values())=={'blocked'}:
+            plan='blocked'
+            note=missing[h].replace('|','/').replace('\n',' ')
         if h.startswith("TAB_ENSEMBLE_") and scheduled[h]:
             note = "Conditional holdout blend only. OOF comparison pending."
         rows.append(dict(hypothesis_id=h, section=x["section"], candidate=x["candidate"],
