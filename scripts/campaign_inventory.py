@@ -124,6 +124,10 @@ def refresh():
             if state['status']=='blocked':
                 missing[key]=str(state.get('blocker') or state.get('error') or 'See dependency manifest.')[:190]
 
+    mineru_retry = read(BASE / 'blocked_retry/mineru/result.json', {})
+    if mineru_retry.get('hypothesis_id') == 'RAG_MINERU':
+        retry['RAG_MINERU']['blocked_retry/mineru'] = mineru_retry['status']
+
     def summary(items):
         return ", ".join(f"{k} {v}" for k,v in sorted(Counter(items.values()).items()))
 
@@ -139,13 +143,17 @@ def refresh():
         "DATA_REAL_VISION": "Audit is a preparation step.",
     }
     notes.update(NOTES)
+    if mineru_retry.get('status') == 'completed':
+        notes['RAG_MINERU']='Isolated retry on three synthetic pages. No independent human review.'
+    if 'completed' in attempts['TAB_TABPFN35'].values():
+        notes['TAB_TABPFN35']='Local research retry with verified official weights. Synthetic development only.'
     rows = []
     for x in registry:
         h = x["hypothesis_id"]
         first, later = attempts[h], retry[h]
         plan = "blocked" if x["status"]=="blocked" else "recorded" if first or later else "scheduled" if scheduled[h] else "unimplemented in queue"
         note = x.get("blocker") or notes.get(h, "")
-        if h in missing and set(first.values())=={'blocked'}:
+        if h in missing and set(first.values())=={'blocked'} and 'completed' not in later.values():
             plan='blocked'
             note=missing[h].replace('|','/').replace('\n',' ')
         if h.startswith("TAB_ENSEMBLE_") and scheduled[h]:
