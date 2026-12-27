@@ -14,13 +14,14 @@ st.set_page_config(page_title="SeamGuard-Omni | Line Console", page_icon="app/as
 import backend as be
 import state as S
 import ui
-from views import console, copilot, lab, ledger, recourse, telemetry
+from views import console, copilot, lab, ledger, recourse, telemetry, photos
 
 VIEWS = {
     "Line Console": console.render,
     "What-If Lab": lab.render,
     "Recourse Studio": recourse.render,
     "Telemetry and Vision": telemetry.render,
+    "Garment Photos": photos.render,
     "Manual Copilot": copilot.render,
     "Model Ledger": ledger.render,
 }
@@ -47,7 +48,7 @@ def main() -> None:
         ss.mode = m
         st.markdown(
             f'<div class="railfoot">Mode 1 scores the setup. Mode 2 adds a telemetry trace, Mode 3 an image.<br><br>'
-            f'Backend: {be.facade_status()}<br>Data: synthetic, is_synthetic=True<br>Output: advisory, no machine write</div>',
+            f'Backend: {be.facade_status()}<br>Data: {"real garment photos" if ss.nav=="Garment Photos" else "synthetic demo"}<br>Output: advisory, no machine write</div>',
             unsafe_allow_html=True)
     if not boot.get("ok"):
         ui.error_state("Models could not be loaded", boot.get("error", "") + " Check artifacts/checkpoints and the venv.")

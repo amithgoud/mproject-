@@ -1,0 +1,7 @@
+target,split,total,positive
+holes,train,2497,171
+holes,validation,622,28
+holes,holdout,629,34
+stains,train,2497,699
+stains,validation,622,184
+stains,holdout,629,212

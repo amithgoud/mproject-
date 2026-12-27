@@ -11,6 +11,8 @@ if 'vision_v2' in sys.argv[1:] or Path(sys.argv[0]).stem == 'vision_v2':
     BASE=ROOT/'artifacts/vision_v2'
 if 'vision_v3' in sys.argv[1:] or Path(sys.argv[0]).stem == 'vision_v3':
     BASE=ROOT/'artifacts/vision_v3'
+if 'garments' in sys.argv[1:] or Path(sys.argv[0]).stem == 'garments':
+    BASE=ROOT/'artifacts/garments'
 BASE.mkdir(parents=True,exist_ok=True)
 
 
