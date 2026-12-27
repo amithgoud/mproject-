@@ -48,11 +48,46 @@ def render() -> None:
     if not T:
         ui.empty_state("No result tables found", "Expected CSV files under artifacts/presentation.")
         return
-    sec = st.segmented_control("Section", ["Tabular", "Vision V2", "Calibration", "Telemetry", "Fusion", "Recourse", "Manual QA", "Runtime"], default="Tabular", key="led_sec")
-    {"Tabular": _tabular, "Vision V2": _vision_v2, "Calibration": _calib, "Telemetry": _tel, "Fusion": _fusion, "Recourse": _recourse, "Manual QA": _rag, "Runtime": _runtime}.get(sec, _tabular)(T)
+    sec = st.segmented_control("Section", ["Tabular", "Vision V3", "Vision V2", "Calibration", "Telemetry", "Fusion", "Recourse", "Manual QA", "Runtime"], default="Tabular", key="led_sec")
+    {"Tabular": _tabular, "Vision V3": _vision_v3, "Vision V2": _vision_v2, "Calibration": _calib, "Telemetry": _tel, "Fusion": _fusion, "Recourse": _recourse, "Manual QA": _rag, "Runtime": _runtime}.get(sec, _tabular)(T)
     with st.expander("All result tables"):
         k = st.selectbox("Table", sorted(T), key="led_all")
         st.dataframe(T[k], hide_index=True, width="stretch")
+
+
+def _vision_v3(_):
+    base = be.ROOT / "docs" / "vision_v3"
+    _banner(True, "Real seam crops on six development fabrics. These experimental classifiers are separate from the upload demo.")
+    if not (base / "summary.csv").exists():
+        return ui.empty_state("Vision V3 evaluation pending", "The comparison will appear after verification.")
+    df = pd.read_csv(base / "summary.csv").set_index("method")
+    names = {"baseline":"Previous combined head", "dino2":"DINOv2", "dino3":"DINOv3 with mask supervision",
+             "dino2_tta":"DINOv2 + flip", "dino3_tta":"DINOv3 + flip", "mean_tta":"Mean of both + flip",
+             "linear":"Centered logistic regression", "centroid":"Nearest centroid",
+             "validation_blend":"Validation-weighted ensemble", "hybrid":"Previous + logistic + mean",
+             "new_mean":"Logistic + mean","mean_screen":"Mean + normal threshold",
+             "dino2_screen":"DINOv2 + normal threshold","two_stage":"Logistic normal score + DINO defect types",
+             "mixed_gate":"Mixed normal score + averaged defect types"}
+    choice = st.selectbox("Compare against the previous combined head", list(df.index.drop("baseline")),
+                          format_func=lambda k: names.get(k,k), key="vision3_choice")
+    for col,(key,label) in zip(st.columns(4),[("accuracy","Exact accuracy"),("macro_f1","Macro F1"),
+                                             ("recall","Defect recall"),("fpr","False alarms")]):
+        score = df.at[choice,key]
+        col.metric(label, f"{score:.2%}", f"{100*(score-df.at['baseline',key]):+.2f} pp",
+                   delta_color="inverse" if key=="fpr" else "normal")
+    st.caption("Deltas are percentage points. Accuracy measures the exact class. Recall counts any non-normal prediction on a defective image.")
+    fabric = pd.read_csv(base / "by_fabric.csv")
+    fig = go.Figure()
+    for method in ("baseline",choice):
+        rows = fabric[fabric.method==method].sort_values("fabric")
+        fig.add_bar(name=names.get(method,method), x=rows.fabric, y=rows.accuracy,
+                    hovertemplate="Fabric %{x} · %{y:.2%}")
+    fig.update_yaxes(range=[0,1], tickformat=".0%")
+    st.plotly_chart(style_fig(fig,340), width="stretch", config=ui.PCFG)
+    st.dataframe(df.rename(index=names).style.format("{:.2%}"), width="stretch")
+    st.caption("4,089 fixed queries. Reference-based methods use 25 normal images per fabric across 30 draws. Direct predictors use no references. Draws reuse the queries.")
+    st.download_button("Download Vision V3 results", (base/"summary.csv").read_bytes(),
+                       file_name="vision_v3.csv", mime="text/csv")
 
 
 def _vision_v2(_):

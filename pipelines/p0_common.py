@@ -9,6 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'artifacts/p0'
 if 'vision_v2' in sys.argv[1:] or Path(sys.argv[0]).stem == 'vision_v2':
     BASE=ROOT/'artifacts/vision_v2'
+if 'vision_v3' in sys.argv[1:] or Path(sys.argv[0]).stem == 'vision_v3':
+    BASE=ROOT/'artifacts/vision_v3'
 BASE.mkdir(parents=True,exist_ok=True)
 
 

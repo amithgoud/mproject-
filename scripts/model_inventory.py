@@ -17,6 +17,10 @@ def load(p):
     return json.loads(p.read_text(encoding='utf8'))
 
 def build():
+    p=OUT/'vision_v3/summary.csv'
+    if p.exists():
+        for a in pd.read_csv(p).to_dict('records'):
+            add('Vision V3',a['method'],'8 classes / matched six-fabric queries / 30 draws','completed',a,p)
     for task,protocol in [('repeat','8 classes / six fabrics / 25 normal references / 30 draws'),
                           ('anomaly','Dinomaly / three folds / validation thresholds'),
                           ('detector','YOLO image flags / paired real crops / confidence 0.15')]:
