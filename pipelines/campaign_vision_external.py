@@ -38,7 +38,9 @@ def load(key):
         return net
     from transformers import AutoModelForObjectDetection,Mask2FormerForUniversalSegmentation
     cls = Mask2FormerForUniversalSegmentation if key=='mask' else AutoModelForObjectDetection
-    return cls.from_pretrained(str(folder),local_files_only=True,use_safetensors=True,
+    # RF-DETR's optional Hub kernel is unavailable offline. Use native PyTorch attention.
+    options = {'use_kernels':False} if key=='rf' else {}
+    return cls.from_pretrained(str(folder),local_files_only=True,use_safetensors=True,**options,
                                ignore_mismatched_sizes=True,num_labels=8 if key=='mask' else 7)
 
 
@@ -302,6 +304,11 @@ def run(key,fold):
                 started=time.time(),split_id=SPLIT,is_synthetic=False,comparison_complete=False)
     def report(**row):
         write(out/'progress.json',dict(info,status='running',elapsed_seconds=time.time()-info['started'],**row))
+        if os.getenv('P0_STAGE')=='rf':
+            from p0_common import progress
+            fields={k:row[k] for k in ('train_loss','lr','val_metric_name','val_metric_value') if k in row}
+            progress(f'{hid} / fold {fold.seed}',row.get('epoch',0),row.get('max_epochs',60),
+                     row.get('message','Validation complete | checkpoint saved'),batch=4,resolution=384,**fields)
         print(hid,fold.seed,row,flush=True)
     try:
         report(message='Loading local public checkpoint')

@@ -1,11 +1,14 @@
 """Common event format for a serial SeamGuard reliability run."""
 import json
 import os
+import sys
 from pathlib import Path
 import time
 
 ROOT=Path(__file__).resolve().parents[1]
 BASE=ROOT/'artifacts/p0'
+if 'vision_v2' in sys.argv[1:] or Path(sys.argv[0]).stem == 'vision_v2':
+    BASE=ROOT/'artifacts/vision_v2'
 BASE.mkdir(parents=True,exist_ok=True)
 
 

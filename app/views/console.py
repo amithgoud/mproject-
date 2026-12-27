@@ -111,7 +111,9 @@ def _modality_cards() -> None:
         else:
             cp = ss.vis["class_probs"]
             k = max(cp, key=cp.get)
-            b.markdown(ui.stat("Image classifier", k.replace("_", " "), "", f"p = {cp[k]:.2f}", "ok" if k == "normal" else "bad"), unsafe_allow_html=True)
+            area = "Crop" if ss.vis.get("crop") else "Image"
+            b.markdown(ui.stat(f"{area} · manual review", ss.vis.get("review", {}).get("status", "Unresolved"), "",
+                               f"Top candidate {k.replace('_', ' ')} · {cp[k]:.1%}"), unsafe_allow_html=True)
     if ss.mode >= 2:
         st.caption("Telemetry and image scores sit beside the tabular risk; they are not fused into it. "
                    "The stored fusion benchmark shows no reliable gain over Mode 1 (see Model Ledger).")

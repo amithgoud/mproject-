@@ -12,6 +12,13 @@ JOBS={'reliability':'Synthetic lots | 3 chronological windows | 4 defect heads',
       'alarms':'Real ASM | causal prefixes | 86 readings per seam',
       'ensemble':'Synthetic development lots | matched predictions | 3 seeds',
       'vision':'Real StitchingNet-Seg | unseen fabrics AB / DE / GH'}
+V2 = 'vision_v2' in sys.argv[1:]
+if V2:
+    JOBS = {'detector':'YOLO11s | channel order, resolution and center crop',
+            'heads':'Frozen DINOv2 + DINOv3 | adaptation and ensemble',
+            'anomaly':'Dinomaly | normal calibration and held fabrics',
+            'repeat':'DINO heads | 30 reference draws on six fabrics',
+            'rf':'RF-DETR Nano | native attention | YOLO fusion | 3 folds'}
 C='\033[38;5;215m'
 T='\033[38;5;115m'
 D='\033[38;5;245m'
@@ -33,7 +40,7 @@ def frame(jobs,stage,state,details):
     lines=[]
     def line(s='',color=''):
         lines.append(left+color+str(s)[:w]+R+'\033[K')
-    line('SEAMGUARD   /   P0     •     RELIABILITY LAB',C)
+    line('SEAMGUARD   /   VISION V2' if V2 else 'SEAMGUARD   /   P0     •     RELIABILITY LAB',C)
     line('─'*w,D)
     line('  '+state.upper()+'    /    '+time.strftime('%H:%M:%S',time.gmtime(time.time()-start))+' elapsed     /    '+time.strftime('%H:%M:%S'),T)
     line()
@@ -84,11 +91,11 @@ def main():
         mode=ctypes.c_ulong()
         kernel.GetConsoleMode(handle,ctypes.byref(mode))
         kernel.SetConsoleMode(handle,mode.value|4)
-        kernel.SetConsoleTitleW('SeamGuard  |  P0 reliability lab')
+        kernel.SetConsoleTitleW('SeamGuard  |  Vision V2' if V2 else 'SeamGuard  |  P0 reliability lab')
     print('\033[?25l\033[2J',end='')
     (BASE/'events.jsonl').touch()
     progress={}
-    jobs=sys.argv[1:] or list(JOBS)
+    jobs=sys.argv[2 if V2 else 1:] or list(JOBS)
     def refresh(stage,state):
         write_json(BASE/'queue.json',dict(start=start,time=time.time(),stage=stage,state=state,progress=progress,pid=os.getpid()))
         frame(jobs,stage,state,progress)
@@ -98,7 +105,8 @@ def main():
         refresh(name,'working')
         with (BASE/(name+'.log')).open('a',encoding='utf8') as log:
             print(time.ctime(),file=log,flush=True)
-            worker=subprocess.Popen([sys.executable,'-u','-X','utf8',f'pipelines/p0_{name}.py'],
+            command=['pipelines/vision_v2.py',name] if V2 else [f'pipelines/p0_{name}.py']
+            worker=subprocess.Popen([sys.executable,'-u','-X','utf8',*command],
                       cwd=ROOT,env=dict(os.environ,P0_STAGE=name,MPLBACKEND='Agg',OMP_NUM_THREADS='3',MKL_NUM_THREADS='3'),
                       stdout=log,stderr=subprocess.STDOUT)
             while worker.poll() is None:

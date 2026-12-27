@@ -48,11 +48,36 @@ def render() -> None:
     if not T:
         ui.empty_state("No result tables found", "Expected CSV files under artifacts/presentation.")
         return
-    sec = st.segmented_control("Section", ["Tabular", "Calibration", "Telemetry", "Fusion", "Recourse", "Manual QA", "Runtime"], default="Tabular", key="led_sec")
-    {"Tabular": _tabular, "Calibration": _calib, "Telemetry": _tel, "Fusion": _fusion, "Recourse": _recourse, "Manual QA": _rag, "Runtime": _runtime}.get(sec, _tabular)(T)
+    sec = st.segmented_control("Section", ["Tabular", "Vision V2", "Calibration", "Telemetry", "Fusion", "Recourse", "Manual QA", "Runtime"], default="Tabular", key="led_sec")
+    {"Tabular": _tabular, "Vision V2": _vision_v2, "Calibration": _calib, "Telemetry": _tel, "Fusion": _fusion, "Recourse": _recourse, "Manual QA": _rag, "Runtime": _runtime}.get(sec, _tabular)(T)
     with st.expander("All result tables"):
         k = st.selectbox("Table", sorted(T), key="led_all")
         st.dataframe(T[k], hide_index=True, width="stretch")
+
+
+def _vision_v2(_):
+    base = be.ROOT / "docs" / "vision_v2"
+    _banner(True, "StitchingNet-Seg development folds. Experimental models are separate from the five-class upload demo.")
+    options = {"Classification": "repeat", "Detection": "detector", "Anomaly": "anomaly"}
+    task = st.radio("Experiment", list(options), horizontal=True)
+    path = base / (options[task] + "_summary.csv")
+    if not path.exists():
+        return ui.empty_state("Missing results", path.name)
+    st.caption({
+        "Classification": "Eight classes · six fabrics · 30 draws of 25 verified normal references. Concat joins DINO features. Mean averages class scores.",
+        "Detection": "1,152 real seam crops · any non-normal box counts as a flag, independent of location. Demo uses synthetic training. Real uses fold-specific training. Old denotes swapped channels.",
+        "Anomaly": "Dinomaly thresholds fitted on normal validation seams. Alpha is the target false-alarm rate."
+    }[task])
+    frame = pd.read_csv(path).rename(columns={"method":"Model / setting","accuracy":"Accuracy","macro_f1":"Macro F1",
+                                              "recall":"Defect recall","fpr":"False alarms"})
+    fig = go.Figure()
+    for col in frame.columns[1:]:
+        fig.add_bar(name=col, x=frame.iloc[:,0], y=frame[col], hovertemplate="%{x} · %{y:.2%}")
+    fig.update_yaxes(range=[0,1], tickformat=".0%")
+    st.plotly_chart(style_fig(fig, 410), width="stretch", config=ui.PCFG)
+    st.dataframe(frame.style.format({c:"{:.2%}" for c in frame.columns[1:]}), hide_index=True, width="stretch")
+    st.caption("False alarms are the fraction of normal images incorrectly flagged. Lower is better.")
+    st.download_button("Download scores", path.read_bytes(), file_name=path.name, mime="text/csv")
 
 
 def _tabular(T):

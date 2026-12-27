@@ -407,15 +407,52 @@ def _vision_models():
     return _A["vis"]
 
 
-def analyse_image(path: str) -> dict:
+def inspection_image(path, crop=None):
+    """Apply EXIF rotation before optional percentage crop in display coordinates."""
+    from io import BytesIO
+    from PIL import Image, ImageOps
+    with Image.open(BytesIO(path) if isinstance(path, bytes) else path) as original:
+        if original.width * original.height > 25_000_000:
+            raise ValueError("Use an image under 25 megapixels.")
+        img = ImageOps.exif_transpose(original).convert("RGB")
+    if crop:
+        l, t, r, b = crop
+        if not (0 <= l < r <= 100 and 0 <= t < b <= 100):
+            raise ValueError("Select a non-empty region.")
+        img = img.crop(tuple(round(v * n / 100) for v, n in zip(crop, img.size * 2)))
+    if min(img.size) < 32:
+        raise ValueError("Select a larger region of at least 32 pixels per side.")
+    return img
+
+
+def inspection_review(result):
+    """Advisory triage only. Softmax scores do not measure open-set risk."""
+    ranked = sorted(result["class_probs"].items(), key=lambda item: -item[1])
+    top, score = ranked[0]
+    margin = score - ranked[1][1]
+    reasons = []
+    if score < .60 or margin < .15:
+        reasons.append("The leading class is uncertain.")
+    if result.get("yolo_error"):
+        reasons.append("The detector was unavailable.")
+    elif not result.get("boxes"):
+        reasons.append("No region passed the detector threshold.")
+    elif top not in {box["cls"] for box in result["boxes"]}:
+        reasons.append("The classifier and detector disagree.")
+    if min(result["image"].shape[:2]) < 224:
+        reasons.append("The selected area has fewer than 224 pixels on its shorter side.")
+    return dict(status="Unresolved" if reasons else "Candidate only", reasons=reasons,
+                top=top, score=score, margin=margin, requires_review=True)
+
+
+def analyse_image(path: str | bytes, crop=None) -> dict:
     out: dict[str, Any] = {"ok": False}
     try:
         import torch
-        from PIL import Image
         from src.vision.preprocessing import build_vision_eval_transform
         A = _env()
         dev = A["device"]
-        img = Image.open(path).convert("RGB")
+        img = inspection_image(path, crop)
         out["image"] = np.asarray(img)
         clf = _vision_models()
         x = build_vision_eval_transform(224)(img).unsqueeze(0).to(dev)
@@ -432,7 +469,8 @@ def analyse_image(path: str) -> dict:
                 if "yolo" not in _A:
                     from ultralytics import YOLO
                     _A["yolo"] = YOLO(str(wts))
-            r = _A["yolo"].predict(np.asarray(img), imgsz=256, conf=0.15, verbose=False)[0]
+            # Ultralytics interprets NumPy arrays as BGR and PIL images as RGB.
+            r = _A["yolo"].predict(source=img, imgsz=256, conf=0.15, verbose=False)[0]
             out["boxes"] = [
                 {"xyxy": b.xyxy[0].tolist(), "conf": float(b.conf[0]), "cls": r.names[int(b.cls[0])]}
                 for b in r.boxes]
@@ -458,6 +496,7 @@ def analyse_image(path: str) -> dict:
             out["uad_score"] = float(score[0])
         except Exception as e:
             out["uad_error"] = str(e)[:150]
+        out["review"] = inspection_review(out)
         out["ok"] = True
         return out
     except Exception as e:

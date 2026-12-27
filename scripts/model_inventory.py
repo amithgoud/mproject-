@@ -17,6 +17,12 @@ def load(p):
     return json.loads(p.read_text(encoding='utf8'))
 
 def build():
+    for task,protocol in [('repeat','8 classes / six fabrics / 25 normal references / 30 draws'),
+                          ('anomaly','Dinomaly / three folds / validation thresholds'),
+                          ('detector','YOLO image flags / paired real crops / confidence 0.15')]:
+        p=OUT/'vision_v2'/f'{task}_summary.csv'
+        for a in pd.read_csv(p).to_dict('records'):
+            add('Vision V2 '+task,a['method'],protocol,'completed',a,p)
     paths={p.parent.name:p for p in sorted((H/'runs').glob('*/result.json'))}
     for p in sorted((H/'blocked_retry').glob('20*/*/result.json')):
         if p.parent.name not in paths or load(paths[p.parent.name])['status']!='completed':

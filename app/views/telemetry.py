@@ -104,6 +104,8 @@ def _telemetry() -> None:
 
 def _vision() -> None:
     ss = st.session_state
+    ss.vis = None
+    crop = None
     ui.panel_head("pred", "Seam image", "defect classifier, Grad-CAM, YOLO11-s boxes, Dinomaly anomaly map")
     src = st.segmented_control("Image source", ["Sample image", "Upload image"], default="Sample image", key="vis_src")
     path = None
@@ -111,11 +113,13 @@ def _vision() -> None:
     if src == "Upload image":
         up = st.file_uploader("PNG or JPG", type=["png", "jpg", "jpeg"], key="vis_up")
         if up is not None:
-            import tempfile, os
-            fd, path = tempfile.mkstemp(suffix=os.path.splitext(up.name)[1])
-            with os.fdopen(fd, "wb") as fh:
-                fh.write(up.getvalue())
+            path = up.getvalue()
             label = up.name
+            if st.checkbox("Inspect a seam close-up", key="vis_crop"):
+                st.caption("Trim borders or background by selecting a region of the original. Results apply only to this region.")
+                left, right = st.slider("Horizontal extent (%)", 0, 100, (10, 90))
+                top, bottom = st.slider("Vertical extent (%)", 0, 100, (10, 90))
+                crop = (left, top, right, bottom)
     else:
         sm = _vsamples()
         if backend_error(sm, "Sample images unavailable"):
@@ -126,10 +130,14 @@ def _vision() -> None:
         ui.empty_state("No image selected", "Pick a sample or upload one. Models expect a close-up of a seam on fabric.")
         return
     with st.spinner("Scoring image"):
-        r = _analyse(path)
+        r = _analyse(path, crop)
     if backend_error(r, "Image analysis failed"):
         return
-    ss.vis = {**r, "label": label}
+    ss.vis = {**r, "label": label, "crop": crop}
+    review = r["review"]
+    st.warning(f"Manual review required · {review['status']}. " + " ".join(review["reasons"]))
+    st.caption("This five-class demo was trained on synthetic seams. Holes, tears and open seams have no separate labels. "
+               "A normal score or an empty detection list cannot clear a garment.")
     left, right = st.columns([6, 5], gap="large")
     layers = ["Detections", "Grad-CAM", "Dinomaly map"]
     with left:
@@ -143,15 +151,22 @@ def _vision() -> None:
                 import cv2
                 m = cv2.resize(m, (img.shape[1], img.shape[0]))
                 fig.add_heatmap(z=m, opacity=.5, colorscale=scale, showscale=False, hovertemplate=name + " %{z:.2f}<extra></extra>")
+        boxes = r.get("boxes", [])
         if "Detections" in on:
-            for b in r.get("boxes", []):
+            for index, b in enumerate(boxes, 1):
                 x0, y0, x1, y1 = b["xyxy"]
                 fig.add_shape(type="rect", x0=x0, y0=y0, x1=x1, y1=y1, line=dict(color=P["accent"], width=2))
-                fig.add_annotation(x=x0, y=y0, text=f"{b['cls']} {b['conf']:.2f}", showarrow=False, xanchor="left", yanchor="bottom",
+                fig.add_annotation(x=x0, y=y0, text=f"#{index} {b['cls']} {b['conf']:.2f}", showarrow=False, xanchor="left", yanchor="bottom",
                                    font=dict(size=10, color="#1A0E05", family=ui.MONO), bgcolor=P["accent"])
         fig.update_yaxes(autorange="reversed", visible=False, scaleanchor="x")
         fig.update_xaxes(visible=False)
         st.plotly_chart(style_fig(fig, 380, legend=False), width="stretch", config=ui.PCFG)
+        if boxes:
+            st.dataframe([{"Region": i, "Candidate": b["cls"], "Detector score": round(b["conf"], 3),
+                           "Box in displayed pixels (left, top, right, bottom)": ", ".join(str(round(x)) for x in b["xyxy"])}
+                          for i,b in enumerate(boxes,1)], hide_index=True, width="stretch")
+        if "Grad-CAM" in on or "Dinomaly map" in on:
+            st.caption("Colours are scaled separately for each map. Grad-CAM explains the highest class score. Neither map outlines confirmed damage.")
         notes = [f"{k}: {r[k]}" for k in ("cam_error", "yolo_error", "uad_error") if k in r]
         if notes:
             st.caption("Unavailable layers: " + " | ".join(notes))
@@ -163,12 +178,13 @@ def _vision() -> None:
                                marker_color=[P["accent"] if v == max(cp.values()) else P["base"] for v in cp.values()][::-1],
                                text=[f"{100 * v:.1f}" for v in cp.values()][::-1], textposition="outside", cliponaxis=False,
                                textfont=dict(family=ui.MONO, size=11, color=P["text"])))
-        fig.update_xaxes(range=[0, 115], title="class probability (%)")
+        fig.update_xaxes(range=[0, 115], title="Uncalibrated class score (%)")
         st.plotly_chart(style_fig(fig, 250, legend=False), width="stretch", config=ui.PCFG)
         if "uad_score" in r:
             st.markdown(ui.stat("Dinomaly image score", f"{r['uad_score']:.3f}", "", "cosine distance, top 2% patches; no calibrated threshold"), unsafe_allow_html=True)
+        st.caption(f"Top-two gap {review['margin']:.1%}. A top score below 60% or a gap below 15 points triggers an uncertainty warning. These are provisional display rules.")
 
 
 @st.cache_data(show_spinner=False, max_entries=16)
-def _analyse(path: str) -> dict:
-    return be.analyse_image(path)
+def _analyse(path: str | bytes, crop=None) -> dict:
+    return be.analyse_image(path, crop)
