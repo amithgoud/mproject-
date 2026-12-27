@@ -1,0 +1,9 @@
+Actual / predicted,Normal,Skipped,Overlap,Broken,Pinched,Crooked,Sagging,Stain
+Normal,399,10,3,1,1,4,15,13
+Skipped,286,124,30,14,4,61,11,8
+Overlap,193,35,200,31,17,5,18,31
+Broken,30,10,30,375,15,21,16,23
+Pinched,6,0,0,0,511,0,0,6
+Crooked,66,13,2,15,4,412,13,3
+Sagging,222,64,24,30,2,58,89,19
+Stain,110,8,7,17,0,6,6,342
