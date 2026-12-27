@@ -183,6 +183,22 @@ def _vision() -> None:
         if "uad_score" in r:
             st.markdown(ui.stat("Dinomaly image score", f"{r['uad_score']:.3f}", "", "cosine distance, top 2% patches; no calibrated threshold"), unsafe_allow_html=True)
         st.caption(f"Top-two gap {review['margin']:.1%}. A top score below 60% or a gap below 15 points triggers an uncertainty warning. These are provisional display rules.")
+    with st.expander("Inspector feedback and report"):
+        import hashlib
+        key = hashlib.sha256(img.tobytes()).hexdigest()
+        findings = st.multiselect("What do you see in the selected image?", [
+            "No visible defect", "Hole", "Fabric tear", "Open seam", "Seam separation",
+            "Skipped stitch", "Broken stitch", "Loose thread", "Pinched fabric",
+            "Stain or damage", "Other", "Cannot tell"], key="findings_"+key)
+        notes = st.text_area("Inspection notes", max_chars=1500, key="notes_"+key)
+        st.caption("The report includes model scores, region coordinates and your observations. The photo and filename stay out of the report. Feedback does not trigger retraining.")
+        try:
+            report = be.inspection_report(r, src, crop, findings, notes)
+        except ValueError as exc:
+            st.warning(str(exc))
+        else:
+            st.download_button("Download inspection report", report, file_name=f"inspection-{key[:12]}.json",
+                               mime="application/json", key="report_"+key)
 
 
 @st.cache_data(show_spinner=False, max_entries=16)

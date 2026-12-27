@@ -445,6 +445,32 @@ def inspection_review(result):
                 top=top, score=score, margin=margin, requires_review=True)
 
 
+def inspection_report(result, source, crop, findings, notes):
+    """Export scores and reviewer observations separately. Omit photo and filename."""
+    import hashlib
+    import json
+    rgb = result["image"]
+    if "No visible defect" in findings and len(findings) > 1:
+        raise ValueError("Select either no visible defect or the observed defects.")
+    report = {
+        "version": 1,
+        "source": source,
+        "reviewed_pixels_sha256": hashlib.sha256(rgb.tobytes()).hexdigest(),
+        "width": rgb.shape[1], "height": rgb.shape[0],
+        "crop_percent_ltrb": crop or (0, 0, 100, 100),
+        "coordinates": "Box coordinates are in pixels of the oriented, cropped image.",
+        "training_domain": "synthetic seam images",
+        "triage": result["review"],
+        "mobilenet_v3_uncalibrated": result["class_probs"],
+        "yolo11s_candidates": result.get("boxes", []),
+        "yolo11s_threshold": 0.15,
+        "dinomaly_uncalibrated_distance": result.get("uad_score"),
+        "unavailable": [k for k in ("cam", "yolo", "uad") if k+"_error" in result],
+        "reviewer": {"observations": findings, "notes": notes},
+    }
+    return json.dumps(report, indent=2, allow_nan=False)
+
+
 def analyse_image(path: str | bytes, crop=None) -> dict:
     out: dict[str, Any] = {"ok": False}
     try:

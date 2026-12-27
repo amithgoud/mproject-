@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from app.backend import inspection_image, inspection_review
+from app.backend import inspection_image, inspection_review, inspection_report
 
 
 def test_rgb_crop_and_exif():
@@ -40,3 +40,18 @@ def test_yolo_pil_input_channel_order():
     red = Image.new("RGB", (40,40), "red")
     _, images, _ = next(iter(LoadPilAndNumpy([red])))
     assert images[0][0,0].tolist() == [0,0,255]
+
+
+def test_feedback_report_separates_predictions_and_observations():
+    import json
+    r = dict(image=np.zeros((100,150,3),dtype=np.uint8), class_probs=dict(normal=.8, other=.2),
+             yolo_error="private file path")
+    r["review"] = inspection_review(r)
+    text = inspection_report(r, "Upload image", (10,20,70,80), ["Hole", "Open seam"], "Inspect again")
+    doc = json.loads(text)
+    assert doc["reviewer"]["observations"] == ["Hole", "Open seam"]
+    assert doc["triage"]["top"] == "normal" and doc["triage"]["requires_review"]
+    assert doc["unavailable"] == ["yolo"] and "private file path" not in text
+    assert doc["width"] == 150 and "image" not in doc
+    with pytest.raises(ValueError):
+        inspection_report(r, "Upload image", None, ["No visible defect", "Hole"], "")
