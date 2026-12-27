@@ -1,5 +1,7 @@
 # SeamGuard-Omni
 
+**Research draft by Amith Gouda** · [Read the paper (PDF)](paper/IEEE/SeamGuard_IEEE.pdf) · [Editable Word file](paper/IEEE/SeamGuard_IEEE.docx) · [Paper and supporting data (ZIP)](paper/IEEE/SeamGuard_IEEE_Package.zip)
+
 Start with the [illustrated project guide](SEAMGUARD_PROJECT_GUIDE.md) for a walk-through of the six screens, data, models, research background, benchmarks and limitations.
 
 Garment sewing defect decision-support project with a Streamlit console, tabular risk models, telemetry and vision analysis, uncertainty estimation, causal analysis, and manual retrieval.
