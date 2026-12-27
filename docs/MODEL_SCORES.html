@@ -1,0 +1,3748 @@
+<!doctype html><meta charset=utf-8><title>SeamGuard model scores</title>
+<style>body{font:15px system-ui;color:#e8e8ea;background:#15191f;margin:3%}td,th{padding:10px;border-bottom:1px solid #35414c;text-align:left;overflow-wrap:anywhere}th{position:sticky;top:0;background:#284045}table{border-collapse:collapse;width:100%;font-size:13px}input,select{padding:10px;border-radius:6px}a,b{color:#ffb26f}td:last-child{color:#a8e4d0;width:31%}</style>
+<h1>SeamGuard / Model results</h1>
+<p>Search by name, task or metric. Compare like protocols only. Each row averages available numeric results within the same experiment and split label. Records can be runs or precomputed summaries. Repeated seeds can share evaluation data.</p>
+<p><b>Accuracy</b> measures correct classes. AP measures ranking, mAP50 measures localization and IoU measures overlap. Fractions use 0–1 except explicit counts, percentages and other units. Lower Brier, loss, error and perplexity are better. A dash means no numeric result. Failed and blocked attempts have no score. P0 vision accuracy is eight-class for DINOv3 center and binary for banks and prototype.</p>
+<input id=q placeholder="Search e.g. YOLO or TEL"><select id=s><option value="">All statuses</option><option>completed</option><option>failed</option><option>blocked</option></select> <span id=count></span> · <a href="MODEL_SCORES.csv">Full numeric metrics and source paths</a><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>section</th>
+      <th>experiment</th>
+      <th>protocol</th>
+      <th>status</th>
+      <th>records</th>
+      <th>highlights</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AD</td>
+      <td>AD_ANOMALYDINO_LOCAL</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.90113 · image_auroc 0.69232 · pixel_ap_binned 0.11932 · recall 0.2541 · ms_per_image_batched 0.88046</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_DINOV2_BANK</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.90104 · image_auroc 0.6847 · pixel_ap_binned 0.11531</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_DINOV3</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>blocked</td>
+      <td>3</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_DINOV3_BANK</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.90032 · image_auroc 0.68122 · pixel_ap_binned 0.040647 · recall 0.32291 · ms_per_image_batched 0.99656</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_DRAEM_LOCAL</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.85124 · image_auroc 0.55547 · pixel_ap_binned 0.030042 · best_epoch 15</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_DSSIM_LOCAL</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.81263 · image_auroc 0.55488 · pixel_ap_binned 0.046815 · best_epoch 1.6667</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_EFFICIENTAD_LOCAL</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.79911 · image_auroc 0.4825 · pixel_ap_binned 0.049065 · recall 0.45595 · ms_per_image_batched 0.78204</td>
+    </tr>
+    <tr>
+      <td>AD</td>
+      <td>AD_KNOWN_UNKNOWN_FUSION</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>yolo_ap 0.90587 · anomaly_ap 0.85124 · fused_ap 0.86134</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_CALIBRATED_SURROGATE</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.023724</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_RAW</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.021782</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_SAASBO</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.019882</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_SCBO</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.019086</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_SMAC3</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.020497</td>
+    </tr>
+    <tr>
+      <td>BO</td>
+      <td>BO_SOBOL</td>
+      <td>matched_simulated_pool / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>feasible_fraction 1 · mean_regret 0.021319</td>
+    </tr>
+    <tr>
+      <td>CAL</td>
+      <td>CAL_ADAPTIVE_CONFORMAL</td>
+      <td>chronological_dev_window_11 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>fixed_coverage 0.85132 · fixed_review_rate 0.11447 · fixed_mean_size 0.88553 · adaptive_coverage 0.90395 · adaptive_review_rate 0.069737</td>
+    </tr>
+    <tr>
+      <td>CAL</td>
+      <td>CAL_ADAPTIVE_CONFORMAL</td>
+      <td>chronological_dev_window_22 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>fixed_coverage 0.89158 · fixed_review_rate 0.078421 · fixed_mean_size 0.92158 · adaptive_coverage 0.90447 · adaptive_review_rate 0.064737</td>
+    </tr>
+    <tr>
+      <td>CAL</td>
+      <td>CAL_ADAPTIVE_CONFORMAL</td>
+      <td>chronological_dev_window_33 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>fixed_coverage 0.90526 · fixed_review_rate 0.056842 · fixed_mean_size 0.94316 · adaptive_coverage 0.90316 · adaptive_review_rate 0.060789</td>
+    </tr>
+    <tr>
+      <td>CHAT</td>
+      <td>CHAT_QWEN14B</td>
+      <td>papers_train_1_7_10_val_8_test_9</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>test_after_perplexity 6.4313 · test_before_loss 1.9507 · test_after_loss 1.8612 · test_before_perplexity 7.034 · best_val_loss 1.8679</td>
+    </tr>
+    <tr>
+      <td>DATA</td>
+      <td>DATA_DRAEM_AUG_RECT</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>image_ap 0.86336 · image_auroc 0.60177 · pixel_ap_binned 0.026163 · best_epoch 16</td>
+    </tr>
+    <tr>
+      <td>DG</td>
+      <td>DG_SWAD</td>
+      <td>held_weave / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.34037 · macro_roc_auc 0.76776 · log_loss 0.18014 · brier 0.044842 · prevalence 0.058573</td>
+    </tr>
+    <tr>
+      <td>DRIFT</td>
+      <td>DRIFT_ADWIN</td>
+      <td>ordered_dev / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>alarms 0 · delta 0.0043333 · feedback_delay 20</td>
+    </tr>
+    <tr>
+      <td>ENG</td>
+      <td>ENG_PROMOTION_shadow</td>
+      <td>historical_synthetic_temporal / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>trials 9 · passed_statistical_screen 9</td>
+    </tr>
+    <tr>
+      <td>ENG</td>
+      <td>ENG_REPRODUCIBILITY</td>
+      <td>available_artifacts</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>files_hashed 957</td>
+    </tr>
+    <tr>
+      <td>ENG</td>
+      <td>ENG_RUNTIME_recurrent</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>max_difference 0</td>
+    </tr>
+    <tr>
+      <td>ENG</td>
+      <td>ENG_SPLIT_INTEGRITY</td>
+      <td>available_artifacts</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>real_images 10836 · vision_splits_checked 60 · exact_cross_publisher_groups 65</td>
+    </tr>
+    <tr>
+      <td>FUSION</td>
+      <td>FUSION_DROPOUT</td>
+      <td>historical_synthetic_temporal / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>pr_auc 0.48374 · baseline 0.42807 · best_epoch 23.333</td>
+    </tr>
+    <tr>
+      <td>FUSION</td>
+      <td>FUSION_EMBRACENET</td>
+      <td>historical_synthetic_temporal / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>pr_auc 0.46817 · baseline 0.42807 · best_epoch 39.667</td>
+    </tr>
+    <tr>
+      <td>FUSION</td>
+      <td>FUSION_STACKING</td>
+      <td>historical_synthetic_temporal / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>pr_auc 0.47518 · baseline 0.42807 · best_epoch 58.667</td>
+    </tr>
+    <tr>
+      <td>LOSS</td>
+      <td>LOSS_ASYMMETRIC</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38252 · macro_roc_auc 0.79221 · log_loss 0.50124 · brier 0.1568 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>LOSS</td>
+      <td>LOSS_BCE</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.37373 · macro_roc_auc 0.78588 · log_loss 0.16739 · brier 0.041971 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>LOSS</td>
+      <td>LOSS_PCGRAD</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.37325 · macro_roc_auc 0.78578 · log_loss 0.1674 · brier 0.041963 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>LOSS</td>
+      <td>LOSS_SEPARATE_TASKS</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.37502 · macro_roc_auc 0.7873 · log_loss 0.16787 · brier 0.0421 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>Large</td>
+      <td>PatchTST_512x8</td>
+      <td>telemetry / real</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>parameters 1.684e+07 · test_pr_auc 0.82143 · test_roc_auc 0.85837</td>
+    </tr>
+    <tr>
+      <td>Large</td>
+      <td>TabM_large</td>
+      <td>tabular / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3317 · parameters 2.4735e+06 · best_epoch 13 · val_logloss 0.17872 · test_pr_auc.y_skipped_stitch 0.55157</td>
+    </tr>
+    <tr>
+      <td>Large</td>
+      <td>YOLO11x</td>
+      <td>vision / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>test.metrics/precision(B) 0.32711 · test.metrics/recall(B) 0.84559 · test.metrics/mAP50(B) 0.61089 · test.metrics/mAP50-95(B) 0.27088 · test.fitness 0.27088</td>
+    </tr>
+    <tr>
+      <td>OOD</td>
+      <td>OOD_IMAGE_KNN</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>auroc 0.82683 · ap 0.8007 · fpr95 0.4119 · familiar_alarm 0.05218 · held_alarm 0.33159</td>
+    </tr>
+    <tr>
+      <td>OOD</td>
+      <td>OOD_IMAGE_REACT</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>auroc 0.59705 · ap 0.61199 · fpr95 0.76919 · familiar_alarm 0.047024 · held_alarm 0.087346</td>
+    </tr>
+    <tr>
+      <td>OOD</td>
+      <td>OOD_TABULAR_IF</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>pr_auc 0.36203 · fpr95 0.46677 · roc_auc 0.87339</td>
+    </tr>
+    <tr>
+      <td>OOD</td>
+      <td>OOD_TABULAR_KNN</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>pr_auc 0.7374 · fpr95 0.099537 · roc_auc 0.97969</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>CUSUM</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 26.333 · recall 0.73667 · false_per_1000_normal 110.47 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>CUSUM</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22.667 · recall 0.77333 · false_per_1000_normal 269.38 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>CUSUM</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21 · recall 0.79 · false_per_1000_normal 349.81 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>EWMA</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.333 · recall 0.75667 · false_per_1000_normal 119.19 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>EWMA</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22.333 · recall 0.77667 · false_per_1000_normal 294.57 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>EWMA</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21 · recall 0.79 · false_per_1000_normal 402.13 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>end_only</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 25.667 · recall 0.74333 · false_per_1000_normal 108.53 · budget 0.01 · start 86</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>end_only</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22.333 · recall 0.77667 · false_per_1000_normal 234.5 · budget 0.05 · start 86</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>end_only</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21.333 · recall 0.78667 · false_per_1000_normal 336.24 · budget 0.1 · start 86</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>hysteresis</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.667 · recall 0.75333 · false_per_1000_normal 121.12 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>hysteresis</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22 · recall 0.78 · false_per_1000_normal 309.11 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>hysteresis</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 20.667 · recall 0.79333 · false_per_1000_normal 412.79 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant10</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.667 · recall 0.75333 · false_per_1000_normal 123.06 · budget 0.01 · start 10</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant10</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21 · recall 0.79 · false_per_1000_normal 314.92 · budget 0.05 · start 10</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant10</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 18 · recall 0.82 · false_per_1000_normal 436.05 · budget 0.1 · start 10</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant20</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.667 · recall 0.75333 · false_per_1000_normal 125 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant20</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22 · recall 0.78 · false_per_1000_normal 309.11 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant20</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 20.333 · recall 0.79667 · false_per_1000_normal 410.85 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant30</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 25 · recall 0.75 · false_per_1000_normal 118.22 · budget 0.01 · start 30</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant30</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22.667 · recall 0.77333 · false_per_1000_normal 292.64 · budget 0.05 · start 30</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>instant30</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 19.667 · recall 0.80333 · false_per_1000_normal 406.01 · budget 0.1 · start 30</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist3</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.667 · recall 0.75333 · false_per_1000_normal 120.16 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist3</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21.667 · recall 0.78333 · false_per_1000_normal 314.92 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist3</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 21 · recall 0.79 · false_per_1000_normal 414.73 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist5</td>
+      <td>ASM / calibration budget 0.01</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 24.667 · recall 0.75333 · false_per_1000_normal 111.43 · budget 0.01 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist5</td>
+      <td>ASM / calibration budget 0.05</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 22.667 · recall 0.77333 · false_per_1000_normal 282.95 · budget 0.05 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 alarms</td>
+      <td>persist5</td>
+      <td>ASM / calibration budget 0.1</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>misses 20.333 · recall 0.79667 · false_per_1000_normal 405.04 · budget 0.1 · start 20</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>CATBOOST</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38479 · sd_ap 0.0085064 · mean_brier 0.041432 · mean_log_loss 0.16374</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>EBM</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38369 · sd_ap 0.010644 · mean_brier 0.041578 · mean_log_loss 0.16502</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>EXTRA_TREES</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.3532 · sd_ap 0.0028965 · mean_brier 0.042929 · mean_log_loss 0.1727</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>LIGHTGBM</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38997 · sd_ap 0.0061997 · mean_brier 0.041593 · mean_log_loss 0.16464</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>LR_ENG</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38961 · sd_ap 0.016121 · mean_brier 0.041395 · mean_log_loss 0.16506</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>LR_RAW</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.33047 · sd_ap 0.009661 · mean_brier 0.043479 · mean_log_loss 0.17572</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>REALMLP</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.34981 · sd_ap 0.0061606 · mean_brier 0.0446 · mean_log_loss 0.18654</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>REFERENCE_FTTRANSFORMER</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.36492 · sd_ap 0.017809 · mean_brier 0.042399 · mean_log_loss 0.16953</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>REFERENCE_TABM</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38903 · sd_ap 0.0095235 · mean_brier 0.041571 · mean_log_loss 0.1649</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>TABICLV2</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.3906 · sd_ap 0.0086428 · mean_brier 0.041349 · mean_log_loss 0.1659</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>TABPFN35</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.3926 · sd_ap 0.010606 · mean_brier 0.041174 · mean_log_loss 0.16324</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>calibration_best</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.37471 · sd_ap 0.015842 · mean_brier 0.042489 · mean_log_loss 0.17173</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>dynamic_gate</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.38016 · sd_ap 0.0070552 · mean_brier 0.041685 · mean_log_loss 0.16522</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>equal_mean</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.39137 · sd_ap 0.0066193 · mean_brier 0.041211 · mean_log_loss 0.1636</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>fabric</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.39193 · sd_ap 0.0066275 · mean_brier 0.041199 · mean_log_loss 0.16351</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>legacy_mean</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.39149 · sd_ap 0.0058925 · mean_brier 0.041265 · mean_log_loss 0.16387</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>stack</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.39171 · sd_ap 0.0069389 · mean_brier 0.044516 · mean_log_loss 0.17773</td>
+    </tr>
+    <tr>
+      <td>P0 ensemble</td>
+      <td>uncertainty</td>
+      <td>synthetic development</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_ap 0.39215 · sd_ap 0.0065986 · mean_brier 0.04118 · mean_log_loss 0.16343</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.40495 · recall 0.90528 · fpr 0.72726 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.53731 · recall 0.69625 · fpr 0.09514 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 100</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.54176 · recall 0.69089 · fpr 0.080087 · k 100</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.53963 · recall 0.69387 · fpr 0.088439 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.53115 · recall 0.69853 · fpr 0.10506 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>DINOv3 center</td>
+      <td>five fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.54136 · recall 0.69083 · fpr 0.080446 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.30569 · recall 0.23771 · fpr 0.13516 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.47712 · recall 0.42384 · fpr 0.1317 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 100</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.43747 · recall 0.37175 · fpr 0.079557 · k 100</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.44722 · recall 0.38392 · fpr 0.089427 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.51198 · recall 0.47064 · fpr 0.18367 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v2 bank</td>
+      <td>five fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.43836 · recall 0.37235 · fpr 0.078442 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.32664 · recall 0.25671 · fpr 0.11968 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.46235 · recall 0.40233 · fpr 0.097676 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 100</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.41394 · recall 0.34091 · fpr 0.048988 · k 100</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.43106 · recall 0.36284 · fpr 0.068182 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.50433 · recall 0.45736 · fpr 0.1512 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 bank</td>
+      <td>five fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.42077 · recall 0.34957 · fpr 0.056404 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 prototype</td>
+      <td>five fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.73473 · recall 0.72273 · fpr 0.17275 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 prototype</td>
+      <td>five fabrics / references 100</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.62056 · recall 0.57783 · fpr 0.057425 · k 100</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 prototype</td>
+      <td>five fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.6609 · recall 0.62801 · fpr 0.090547 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 prototype</td>
+      <td>five fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.84584 · recall 0.88166 · fpr 0.41116 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 matched100</td>
+      <td>v3 prototype</td>
+      <td>five fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.62577 · recall 0.5848 · fpr 0.067371 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 234 · fp 585 · review_pct 22.623</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 83 · fp 1123 · review_pct 56.746</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 332 · fp 29 · review_pct 12.982</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 608 · fp 29 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 83 · fp 585 · review_pct 61.991</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4003 · Brier 0.047558 · misses 80 · fp 566 · review_pct 63.307</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 239 · fp 568 · review_pct 22.307</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 78 · fp 1088 · review_pct 59.272</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 326 · fp 31 · review_pct 13.044</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 612 · fp 31 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 78 · fp 568 · review_pct 64.386</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LGBM_cost</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40158 · Brier 0.047404 · misses 75 · fp 539 · review_pct 64.982</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 224 · fp 631 · review_pct 21.904</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 82 · fp 1156 · review_pct 54.939</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 327 · fp 33 · review_pct 12.711</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 617 · fp 33 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 82 · fp 631 · review_pct 60.035</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.4102 · Brier 0.047441 · misses 85 · fp 601 · review_pct 60.342</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 237 · fp 605 · review_pct 21.368</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 88 · fp 1083 · review_pct 54.632</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 341 · fp 30 · review_pct 12.123</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 616 · fp 30 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 88 · fp 605 · review_pct 59.325</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>LR_cost</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.40681 · Brier 0.04764 · misses 84 · fp 578 · review_pct 59.912</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 266 · fp 595 · review_pct 20.386</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 106 · fp 993 · review_pct 56.079</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 362 · fp 21 · review_pct 14.237</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 644 · fp 21 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 106 · fp 595 · review_pct 60.035</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>asymmetric</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35299 · Brier 0.050431 · misses 107 · fp 575 · review_pct 59.825</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 266 · fp 660 · review_pct 20.061</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 93 · fp 1129 · review_pct 59.105</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 358 · fp 22 · review_pct 14.526</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 640 · fp 22 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 93 · fp 660 · review_pct 63.816</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>balanced</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.35837 · Brier 0.049975 · misses 85 · fp 615 · review_pct 65.404</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 243 · fp 563 · review_pct 22.184</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 84 · fp 1093 · review_pct 58.763</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 311 · fp 38 · review_pct 17.693</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 622 · fp 38 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 84 · fp 563 · review_pct 63.956</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>bce</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.38662 · Brier 0.048693 · misses 80 · fp 516 · review_pct 64.596</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling budget</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 250 · fp 615 · review_pct 20.175</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling conditional</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 100 · fp 1094 · review_pct 55.509</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling cost</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 335 · fp 41 · review_pct 15.535</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling point</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 623 · fp 41 · review_pct 0</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling selective</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 100 · fp 615 · review_pct 60.193</td>
+    </tr>
+    <tr>
+      <td>P0 reliability</td>
+      <td>weighted</td>
+      <td>synthetic rolling weave</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>AP 0.36485 · Brier 0.049245 · misses 89 · fp 573 · review_pct 61.579</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>DINOv3 center</td>
+      <td>six fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.40708 · recall 0.91409 · fpr 0.71319 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>DINOv3 center</td>
+      <td>six fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.5391 · recall 0.71239 · fpr 0.090592 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>DINOv3 center</td>
+      <td>six fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.54162 · recall 0.70968 · fpr 0.07985 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>DINOv3 center</td>
+      <td>six fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.5321 · recall 0.71446 · fpr 0.10481 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>DINOv3 center</td>
+      <td>six fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.54443 · recall 0.70745 · fpr 0.072991 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v2 bank</td>
+      <td>six fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.37461 · recall 0.32104 · fpr 0.21978 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v2 bank</td>
+      <td>six fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.48105 · recall 0.43309 · fpr 0.12324 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v2 bank</td>
+      <td>six fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.45619 · recall 0.39974 · fpr 0.085237 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v2 bank</td>
+      <td>six fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.51229 · recall 0.47473 · fpr 0.1731 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v2 bank</td>
+      <td>six fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.45022 · recall 0.39166 · fpr 0.077273 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 bank</td>
+      <td>six fabrics / references 0</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.38601 · recall 0.3305 · fpr 0.20688 · k 0</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 bank</td>
+      <td>six fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.44356 · recall 0.38875 · fpr 0.095881 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 bank</td>
+      <td>six fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.40966 · recall 0.34734 · fpr 0.065747 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 bank</td>
+      <td>six fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.48805 · recall 0.44504 · fpr 0.14922 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 bank</td>
+      <td>six fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.39888 · recall 0.33381 · fpr 0.052956 · k 50</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 prototype</td>
+      <td>six fabrics / references 10</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.73143 · recall 0.71997 · fpr 0.16301 · k 10</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 prototype</td>
+      <td>six fabrics / references 25</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.66564 · recall 0.63633 · fpr 0.090138 · k 25</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 prototype</td>
+      <td>six fabrics / references 5</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.8469 · recall 0.87825 · fpr 0.3968 · k 5</td>
+    </tr>
+    <tr>
+      <td>P0 vision</td>
+      <td>v3 prototype</td>
+      <td>six fabrics / references 50</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.6194 · recall 0.58175 · fpr 0.056142 · k 50</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>Manual pipeline</td>
+      <td>synthetic manual suite</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pass_rate 0.95652 · cases 46</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>MinerU2.5</td>
+      <td>parser retry / synthetic pages</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>token_f1 0.99859 · numeric_f1 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_ABSTENTION_synthetic</td>
+      <td>synthetic_manual_v2_diagnostic / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>fixed.threshold 0.1 · fixed.hard_refusal 0.75 · fixed.supported_hit_and_accept 0.90909 · fixed.wrong_support 0.090909 · fixed.coverage 0.8</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_CHECKER_synthetic</td>
+      <td>synthetic_manual_v2_diagnostic / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>routine 36 · revision review 8 · historical failure 2</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_COLQWEN_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>failed</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_HYBRID_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>bge.hit1 0.95455 · bge.hit3 1 · bge.mrr 0.97727 · bge+bm25.hit1 0.77273 · bge+bm25.hit3 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_MINERU_offline_v1 (original attempt, see MinerU2.5 retry)</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>blocked</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_MINICHECK_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>accuracy 0.88889</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_QWEN3_GENERATOR_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>failed</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_QWEN_EMBED_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>BAAI/bge-m3.hit1 0.95455 · BAAI/bge-m3.hit3 1 · BAAI/bge-m3.mrr 0.97727 · Qwen/Qwen3-Embedding-0.6B.hit1 0.68182 · Qwen/Qwen3-Embedding-0.6B.hit3 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_QWEN_RERANK_offline_v1</td>
+      <td>synthetic_manual_supported_v2 / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>BAAI/bge-reranker-v2-m3.hit1 1 · BAAI/bge-reranker-v2-m3.hit3 1 · BAAI/bge-reranker-v2-m3.mrr 1 · Qwen/Qwen3-Reranker-0.6B.hit1 0.95455 · Qwen/Qwen3-Reranker-0.6B.hit3 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_REVISIONS_synthetic</td>
+      <td>synthetic_manual_v2_diagnostic / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>unfiltered.recall1 0.95455 · unfiltered.recall3 0.95455 · unfiltered.stale_top1 1 · filename.recall1 0.95455 · filename.recall3 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_STRUCTURED_CHUNKS_synthetic</td>
+      <td>synthetic_manual_v2_diagnostic / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>original.recall1 0.95455 · original.recall3 0.95455 · original.stale_top1 1 · structured.recall1 0.95455 · structured.recall3 0.95455</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>RAG_TYPED_NUMBERS_synthetic</td>
+      <td>synthetic_manual_v2_diagnostic / synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>literal 0.33333 · typed 1</td>
+    </tr>
+    <tr>
+      <td>RAG</td>
+      <td>pymupdf4llm</td>
+      <td>parser retry / synthetic pages</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>token_f1 0.9993 · numeric_f1 1</td>
+    </tr>
+    <tr>
+      <td>RECOURSE</td>
+      <td>RECOURSE_MODEL_ROBUST</td>
+      <td>fresh_simulated_lot_holdout / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>net_benefit -0.012722 · n 128 · fraction_edited 0.27865 · invalid_actions 0</td>
+    </tr>
+    <tr>
+      <td>RECOURSE</td>
+      <td>RECOURSE_PROBABILISTIC</td>
+      <td>fresh_simulated_lot_holdout / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>net_benefit -0.0007163 · n 128 · fraction_edited 0.41146 · invalid_actions 0</td>
+    </tr>
+    <tr>
+      <td>RECOURSE</td>
+      <td>RECOURSE_SCM</td>
+      <td>fresh_simulated_lot_holdout / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>net_benefit 0.0021715 · n 128 · fraction_edited 0.70312 · invalid_actions 0</td>
+    </tr>
+    <tr>
+      <td>REG</td>
+      <td>REG_HGB</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>y_seam_strength_n.mae 17.599 · y_seam_strength_n.rmse 22.836 · y_aql_defect_rate.mae 0.0084916 · y_aql_defect_rate.rmse 0.012987</td>
+    </tr>
+    <tr>
+      <td>REG</td>
+      <td>REG_NGBOOST</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>y_seam_strength_n.mae 17.374 · y_seam_strength_n.rmse 22.512 · y_seam_strength_n.negative_log_likelihood 4.5863 · y_aql_defect_rate.mae 0.0084127 · y_aql_defect_rate.rmse 0.012836</td>
+    </tr>
+    <tr>
+      <td>REG</td>
+      <td>REG_QUANTILE_TREES</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>y_seam_strength_n.coverage 0.88782 · y_seam_strength_n.width 76.444 · y_seam_strength_n.mae 17.849 · y_seam_strength_n.adjustment 6.7255 · y_aql_defect_rate.coverage 0.89885</td>
+    </tr>
+    <tr>
+      <td>REG</td>
+      <td>REG_TABICLV2</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>y_seam_strength_n.mae 16.759 · y_seam_strength_n.rmse 21.773 · y_aql_defect_rate.mae 0.008344 · y_aql_defect_rate.rmse 0.01267</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_CATBOOST</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38479 · macro_roc_auc 0.7901 · log_loss 0.16513 · brier 0.041704 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_EBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38369 · macro_roc_auc 0.79092 · log_loss 0.16651 · brier 0.041834 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_EXTRA_TREES</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3532 · macro_roc_auc 0.77865 · log_loss 0.17391 · brier 0.043606 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_LIGHTGBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38997 · macro_roc_auc 0.78937 · log_loss 0.16749 · brier 0.042086 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_LR_ENG</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38961 · macro_roc_auc 0.79356 · log_loss 0.16652 · brier 0.041764 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_LR_RAW</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.32595 · macro_roc_auc 0.72808 · log_loss 0.17556 · brier 0.043581 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_REALMLP</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.34981 · macro_roc_auc 0.75451 · log_loss 0.1744 · brier 0.043207 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_BETA_TAB_TABICLV2</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3906 · macro_roc_auc 0.78994 · log_loss 0.16526 · brier 0.041585 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_CATBOOST</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.32328 · macro_roc_auc 0.77499 · log_loss 0.19023 · brier 0.042688 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_EBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.33116 · macro_roc_auc 0.78193 · log_loss 0.19134 · brier 0.042683 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_EXTRA_TREES</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.29761 · macro_roc_auc 0.76837 · log_loss 0.19746 · brier 0.044131 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_LIGHTGBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.33379 · macro_roc_auc 0.78356 · log_loss 0.19642 · brier 0.042858 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_LR_ENG</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.33186 · macro_roc_auc 0.78491 · log_loss 0.18768 · brier 0.042603 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_LR_RAW</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.27403 · macro_roc_auc 0.73464 · log_loss 0.20042 · brier 0.0445 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_REALMLP</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.30835 · macro_roc_auc 0.74728 · log_loss 0.19829 · brier 0.043881 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_ISOTONIC_TAB_TABICLV2</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.337 · macro_roc_auc 0.77862 · log_loss 0.19601 · brier 0.042412 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_CATBOOST</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38479 · macro_roc_auc 0.7901 · log_loss 0.17888 · brier 0.044731 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_EBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38369 · macro_roc_auc 0.79092 · log_loss 0.17928 · brier 0.044883 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_EXTRA_TREES</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3532 · macro_roc_auc 0.77865 · log_loss 0.18011 · brier 0.045273 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_LIGHTGBM</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38997 · macro_roc_auc 0.78937 · log_loss 0.17996 · brier 0.045063 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_LR_ENG</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38961 · macro_roc_auc 0.79356 · log_loss 0.17795 · brier 0.044487 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_LR_RAW</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.32595 · macro_roc_auc 0.72808 · log_loss 0.18663 · brier 0.046308 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_REALMLP</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.34981 · macro_roc_auc 0.75451 · log_loss 0.18461 · brier 0.045978 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CAL_PLATT_TAB_TABICLV2</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3906 · macro_roc_auc 0.78994 · log_loss 0.17814 · brier 0.044457 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_CATBOOST</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38479 · macro_roc_auc 0.7901 · log_loss 0.16374 · brier 0.041432 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_EBM</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38369 · macro_roc_auc 0.79092 · log_loss 0.16502 · brier 0.041578 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_ENSEMBLE_MEAN</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.39149 · macro_roc_auc 0.79311 · log_loss 0.16387 · brier 0.041265 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_ENSEMBLE_STACK</td>
+      <td>TAB_matched_split / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.39179 · macro_roc_auc 0.79419 · log_loss 0.18142 · brier 0.045429 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_EXTRA_TREES</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3532 · macro_roc_auc 0.77865 · log_loss 0.1727 · brier 0.042929 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_HOLDOUT_CORE</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3928 · macro_roc_auc 0.79271 · log_loss 0.16339 · brier 0.041218 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_HOLDOUT_REALMLP</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38959 · macro_roc_auc 0.79224 · log_loss 0.16384 · brier 0.041283 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_HOLDOUT_TABICLV2</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3939 · macro_roc_auc 0.79387 · log_loss 0.1632 · brier 0.041145 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_LIGHTGBM</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38997 · macro_roc_auc 0.78937 · log_loss 0.16464 · brier 0.041593 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_LR_ENG</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38961 · macro_roc_auc 0.79356 · log_loss 0.16506 · brier 0.041395 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_LR_RAW</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.33047 · macro_roc_auc 0.74471 · log_loss 0.17572 · brier 0.043479 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_REALMLP</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.34981 · macro_roc_auc 0.75451 · log_loss 0.18654 · brier 0.0446 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_REFERENCE_FTTRANSFORMER</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.36492 · macro_roc_auc 0.76857 · log_loss 0.16953 · brier 0.042399 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_REFERENCE_TABM</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.38903 · macro_roc_auc 0.79356 · log_loss 0.1649 · brier 0.041571 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_TABICLV2</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3906 · macro_roc_auc 0.78994 · log_loss 0.1659 · brier 0.041349 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TAB</td>
+      <td>TAB_TABPFN35</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.3926 · macro_roc_auc 0.79318 · log_loss 0.16324 · brier 0.041174 · prevalence 0.057241</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_GRU</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.81822 · macro_roc_auc 0.86201 · log_loss 0.61555 · brier 0.096188 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_LSTM</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.82971 · macro_roc_auc 0.87575 · log_loss 0.6461 · brier 0.10027 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_MULTIROCKET</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.82883 · macro_roc_auc 0.86928 · log_loss 0.41233 · brier 0.075915 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_PATCHTST</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.78333 · macro_roc_auc 0.86547 · log_loss 0.52026 · brier 0.092127 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_RNN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.70279 · macro_roc_auc 0.77468 · log_loss 0.82915 · brier 0.14038 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_STATSLR</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.70437 · macro_roc_auc 0.81369 · log_loss 0.85639 · brier 0.1908 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_BETA_TEL_TCN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.78115 · macro_roc_auc 0.83952 · log_loss 0.71861 · brier 0.085552 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_GRU</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.75015 · macro_roc_auc 0.86455 · log_loss 0.80337 · brier 0.099842 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_LSTM</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.74939 · macro_roc_auc 0.87073 · log_loss 0.85568 · brier 0.11276 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_MULTIROCKET</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.77079 · macro_roc_auc 0.86354 · log_loss 0.89897 · brier 0.075033 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_PATCHTST</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.70408 · macro_roc_auc 0.843 · log_loss 1.0947 · brier 0.094358 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_RNN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.59111 · macro_roc_auc 0.78849 · log_loss 1.4857 · brier 0.1516 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_STATSLR</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.61601 · macro_roc_auc 0.81826 · log_loss 1.2534 · brier 0.22094 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_ISOTONIC_TEL_TCN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.76081 · macro_roc_auc 0.8534 · log_loss 0.90553 · brier 0.086516 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_GRU</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.81958 · macro_roc_auc 0.8605 · log_loss 0.29914 · brier 0.079465 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_LSTM</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.83144 · macro_roc_auc 0.87214 · log_loss 0.29684 · brier 0.078585 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_MULTIROCKET</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.82883 · macro_roc_auc 0.86928 · log_loss 0.33293 · brier 0.09477 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_PATCHTST</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.78333 · macro_roc_auc 0.86547 · log_loss 0.34199 · brier 0.090632 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_RNN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.70202 · macro_roc_auc 0.77098 · log_loss 0.48587 · brier 0.14027 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_STATSLR</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.7045 · macro_roc_auc 0.8136 · log_loss 0.41603 · brier 0.12878 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_CAL_PLATT_TEL_TCN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.78446 · macro_roc_auc 0.82495 · log_loss 0.32803 · brier 0.081579 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_ENSEMBLE_MEAN</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.84167 · macro_roc_auc 0.87337 · log_loss 0.29763 · brier 0.07666 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_ENSEMBLE_MULTIROCKET</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.82188 · macro_roc_auc 0.85771 · log_loss 0.34045 · brier 0.10115 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_ENSEMBLE_STACK</td>
+      <td>TEL_matched_split</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.84286 · macro_roc_auc 0.87367 · log_loss 0.27755 · brier 0.074737 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_ENSEMBLE_STATS</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.8055 · macro_roc_auc 0.84625 · log_loss 0.35859 · brier 0.10836 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_GRU</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.81958 · macro_roc_auc 0.86049 · log_loss 0.44685 · brier 0.083574 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_LSTM</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.83144 · macro_roc_auc 0.87214 · log_loss 0.39698 · brier 0.090317 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_MOMENT</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.73031 · macro_roc_auc 0.82352 · log_loss 0.92348 · brier 0.13711 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_MULTIROCKET</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.82883 · macro_roc_auc 0.86928 · log_loss 0.41073 · brier 0.10236 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_PATCHTST</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.78333 · macro_roc_auc 0.86547 · log_loss 0.37504 · brier 0.093561 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_PREFIX_ALARMS</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.7931 · macro_roc_auc 0.82548 · recall 0.79 · log_loss 1.5315 · brier 0.34798</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_RNN</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.70202 · macro_roc_auc 0.77098 · log_loss 0.66865 · brier 0.21371 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_STATSLR</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.7045 · macro_roc_auc 0.8136 · log_loss 0.58588 · brier 0.1444 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_TCN</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.7843 · macro_roc_auc 0.82944 · log_loss 0.68009 · brier 0.08987 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>TEL</td>
+      <td>TEL_TS2VEC</td>
+      <td>asm_contiguous_fit_early_cal_eval_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>macro_pr_auc 0.75382 · macro_roc_auc 0.79977 · log_loss 0.83976 · brier 0.118 · prevalence 0.22523</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>DATA_REAL_VISION_audit</td>
+      <td>publisher</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>images 10836 · duplicate_images 134 · dhash_collisions 772</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>DATA_REAL_VISION_mobilenetv3_small_100</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>accuracy 0.19578 · macro_f1 0.16848 · pr_auc 0.22926 · log_loss 6.4576 · best_epoch 15</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>DATA_REAL_VISION_yolo11s</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>map50 0.22117 · map50_95 0.085845 · recall 0.22347 · precision 0.42992 · epochs 40</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>DATA_REAL_VISION_yolo11x</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>map50 0.15227 · map50_95 0.055395 · recall 0.15316 · precision 0.35624 · epochs 44.667</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_CONVNEXT_convnextv2_atto</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>accuracy 0.20037 · macro_f1 0.111 · pr_auc 0.17476 · log_loss 2.3704 · best_epoch 18</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_DFINE_NO_DEIM</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>map50 0.28131 · map50_95 0.12251 · recall 0.2983 · best_epoch 6 · precision 0.40591</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_DINOV3_CLASSIFIER</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>accuracy 0.38775 · macro_f1 0.37355 · pr_auc 0.50853</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_FROZEN_DINOV2</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>accuracy 0.4056 · macro_f1 0.38154 · pr_auc 0.57906</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_FROZEN_MOBILENET</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>accuracy 0.27086 · macro_f1 0.2244 · pr_auc 0.36648</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_MASK2FORMER</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>mean_iou 0.3715 · defect_iou 0.28389 · best_epoch 2.3333</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_RFDETR</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>failed</td>
+      <td>3</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_SAHI_yolo11s</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>whole_map50 0.20451 · tiled_map50 0.16066 · whole_map50_95 0.078964 · whole_precision 0.43327 · whole_recall 0.21319</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_SAHI_yolo11x</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>whole_map50 0.14354 · tiled_map50 0.10686 · whole_map50_95 0.050904 · whole_precision 0.37667 · whole_recall 0.15418</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_WBF</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>failed</td>
+      <td>3</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>VIS</td>
+      <td>VIS_WBF_YOLO_PAIR</td>
+      <td>publisher_train_val_fabric_development_v1</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>wbf_map50 0.21634 · yolo11s_map50_95 0.086426 · yolo11s_map50 0.22195 · yolo11x_map50_95 0.05562 · yolo11x_map50 0.15259</td>
+    </tr>
+    <tr>
+      <td>XAI</td>
+      <td>XAI_ALE</td>
+      <td>tab_dev_lots / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>weighted_mean_absolute_difference 0.018485 · max_absolute_difference 0.2954 · minimum_support 84.667</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>HGB_random_logged_reward_policy</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0.025188 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>LinUCB_frozen_greedy</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0.041599 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>no_change</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0.077383 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>observational_HGB_finite_action_search</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0.021034 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>oracle_finite_action_upper_bound</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bandit_retry</td>
+      <td>uniform_random</td>
+      <td>bandit / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>expected_regret 0.084535 · n_train 3671.3 · n_test 846 · eligible_contexts 4517.3 · all_contexts 12000</td>
+    </tr>
+    <tr>
+      <td>bo_optimization_benchmark</td>
+      <td>BO_qLogNEHVI</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>oracle_regret_mean 0.011583 · oracle_regret_sd 0.0082813 · oracle_reduction_mean 0.16611 · picked_oracle_risk 0.077912 · feasible_rate 0.70417</td>
+    </tr>
+    <tr>
+      <td>bo_optimization_benchmark</td>
+      <td>Random</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>oracle_regret_mean 0.024009 · oracle_regret_sd 0.016564 · oracle_reduction_mean 0.15368 · picked_oracle_risk 0.090338 · feasible_rate 0.40417</td>
+    </tr>
+    <tr>
+      <td>bo_optimization_benchmark</td>
+      <td>Sobol</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>oracle_regret_mean 0.02165 · oracle_regret_sd 0.012783 · oracle_reduction_mean 0.15604 · picked_oracle_risk 0.087978 · feasible_rate 0.42917</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>isotonic</td>
+      <td>synthetic MACRO</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.2332 · ece 0.0099852 · log_loss 0.16908</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>isotonic</td>
+      <td>synthetic fabric_damage</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.18604 · brier_skill_lo 0.10222 · brier_skill_hi 0.26078 · ece 0.0088492 · ece_lo 0.0058112</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>isotonic</td>
+      <td>synthetic open_seam</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.14445 · brier_skill_lo 0.10161 · brier_skill_hi 0.1947 · ece 0.0081363 · ece_lo 0.0063505</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>isotonic</td>
+      <td>synthetic skipped_stitch</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.34435 · brier_skill_lo 0.28366 · brier_skill_hi 0.42305 · ece 0.0088217 · ece_lo 0.0066839</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>isotonic</td>
+      <td>synthetic uneven_stitching</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.25794 · brier_skill_lo 0.19462 · brier_skill_hi 0.32068 · ece 0.014134 · ece_lo 0.0087121</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>none</td>
+      <td>synthetic MACRO</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.22268 · ece 0.01275 · log_loss 0.16957</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>none</td>
+      <td>synthetic fabric_damage</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.1779 · brier_skill_lo 0.10372 · brier_skill_hi 0.24286 · ece 0.011524 · ece_lo 0.0083084</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>none</td>
+      <td>synthetic open_seam</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.12041 · brier_skill_lo 0.089166 · brier_skill_hi 0.16096 · ece 0.018493 · ece_lo 0.01291</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>none</td>
+      <td>synthetic skipped_stitch</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.34405 · brier_skill_lo 0.28656 · brier_skill_hi 0.42386 · ece 0.0077362 · ece_lo 0.0088732</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>none</td>
+      <td>synthetic uneven_stitching</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.24837 · brier_skill_lo 0.18856 · brier_skill_hi 0.30722 · ece 0.013245 · ece_lo 0.011709</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>platt</td>
+      <td>synthetic MACRO</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.23345 · ece 0.009271 · log_loss 0.16802</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>platt</td>
+      <td>synthetic fabric_damage</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.18176 · brier_skill_lo 0.10239 · brier_skill_hi 0.25095 · ece 0.010486 · ece_lo 0.0079525</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>platt</td>
+      <td>synthetic open_seam</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.1475 · brier_skill_lo 0.10916 · brier_skill_hi 0.19593 · ece 0.0090081 · ece_lo 0.0066704</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>platt</td>
+      <td>synthetic skipped_stitch</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.34484 · brier_skill_lo 0.28613 · brier_skill_hi 0.42454 · ece 0.0066076 · ece_lo 0.0085848</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>platt</td>
+      <td>synthetic uneven_stitching</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.25969 · brier_skill_lo 0.19364 · brier_skill_hi 0.3227 · ece 0.010982 · ece_lo 0.0095757</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>temperature</td>
+      <td>synthetic MACRO</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.22252 · ece 0.012778 · log_loss 0.16959</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>temperature</td>
+      <td>synthetic fabric_damage</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.17787 · brier_skill_lo 0.10368 · brier_skill_hi 0.2428 · ece 0.011574 · ece_lo 0.0083762</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>temperature</td>
+      <td>synthetic open_seam</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.11993 · brier_skill_lo 0.088769 · brier_skill_hi 0.16096 · ece 0.018289 · ece_lo 0.012732</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>temperature</td>
+      <td>synthetic skipped_stitch</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.34403 · brier_skill_lo 0.28641 · brier_skill_hi 0.42415 · ece 0.0078877 · ece_lo 0.008642</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>temperature</td>
+      <td>synthetic uneven_stitching</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.24827 · brier_skill_lo 0.18836 · brier_skill_hi 0.30729 · ece 0.013361 · ece_lo 0.011864</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>venn_abers</td>
+      <td>synthetic MACRO</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.23343 · ece 0.0092858 · log_loss 0.16833</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>venn_abers</td>
+      <td>synthetic fabric_damage</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.18456 · brier_skill_lo 0.10334 · brier_skill_hi 0.25855 · ece 0.010998 · ece_lo 0.0065592</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>venn_abers</td>
+      <td>synthetic open_seam</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.14497 · brier_skill_lo 0.10156 · brier_skill_hi 0.19457 · ece 0.0097791 · ece_lo 0.0066555</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>venn_abers</td>
+      <td>synthetic skipped_stitch</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.34463 · brier_skill_lo 0.28495 · brier_skill_hi 0.42136 · ece 0.0071657 · ece_lo 0.0068598</td>
+    </tr>
+    <tr>
+      <td>calibration_comparison</td>
+      <td>venn_abers</td>
+      <td>synthetic uneven_stitching</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>brier_skill 0.25954 · brier_skill_lo 0.19591 · brier_skill_hi 0.32087 · ece 0.009201 · ece_lo 0.0082946</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>CausalForestDML_spline</td>
+      <td>foot / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.012976 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.0089761</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>CausalForestDML_spline</td>
+      <td>hours / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.051217 · n_train 9402.3 · n_test 2350 · n_supported 2349.7 · effect_mae 0.031901</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>CausalForestDML_spline</td>
+      <td>imbalance / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.050354 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.030042</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>CausalForestDML_spline</td>
+      <td>speed / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.024211 · n_train 9600 · n_test 2400 · n_supported 2399.3 · effect_mae 0.015884</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>CausalForestDML_spline</td>
+      <td>spi / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.015121 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.010735</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>LinearDML_spline</td>
+      <td>foot / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.0058395 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.0035978</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>LinearDML_spline</td>
+      <td>hours / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.060157 · n_train 9402.3 · n_test 2350 · n_supported 2349.7 · effect_mae 0.035304</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>LinearDML_spline</td>
+      <td>imbalance / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.056372 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.03197</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>LinearDML_spline</td>
+      <td>speed / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.025278 · n_train 9600 · n_test 2400 · n_supported 2399.3 · effect_mae 0.016341</td>
+    </tr>
+    <tr>
+      <td>causal_rl</td>
+      <td>LinearDML_spline</td>
+      <td>spi / synthetic</td>
+      <td>completed</td>
+      <td>3</td>
+      <td>effect_rmse 0.012208 · n_train 9600 · n_test 2400 · n_supported 2400 · effect_mae 0.0074342</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>deep_coral</td>
+      <td>synthetic lofo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.29883 · worst_fold_pr_auc 0.17201 · fold_sd 0.099161 · n_folds 6 · diff_vs_erm -0.00030549</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>deep_coral</td>
+      <td>synthetic logo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.28011 · worst_fold_pr_auc 0.19731 · fold_sd 0.075636 · n_folds 6 · diff_vs_erm 0.00035018</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>erm</td>
+      <td>synthetic lofo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.29914 · worst_fold_pr_auc 0.17269 · fold_sd 0.099395 · n_folds 6 · diff_vs_erm 0</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>erm</td>
+      <td>synthetic logo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.27976 · worst_fold_pr_auc 0.19709 · fold_sd 0.075656 · n_folds 6 · diff_vs_erm 0</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>groupdro</td>
+      <td>synthetic lofo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.28885 · worst_fold_pr_auc 0.16967 · fold_sd 0.091364 · n_folds 6 · diff_vs_erm -0.01029</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>groupdro</td>
+      <td>synthetic logo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.27419 · worst_fold_pr_auc 0.18856 · fold_sd 0.081144 · n_folds 6 · diff_vs_erm -0.0055727</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>mk_mmd</td>
+      <td>synthetic lofo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.29787 · worst_fold_pr_auc 0.17094 · fold_sd 0.096055 · n_folds 6 · diff_vs_erm -0.0012696</td>
+    </tr>
+    <tr>
+      <td>dg_3axis_matrix</td>
+      <td>mk_mmd</td>
+      <td>synthetic logo</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>mean_pr_auc 0.28327 · worst_fold_pr_auc 0.20144 · fold_sd 0.075101 · n_folds 6 · diff_vs_erm 0.0035129</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode1_stage1_only</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.40138 · n_rows 2400 · pr_auc_lo 0.36538 · pr_auc_hi 0.45147</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode1_stage1_only</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.39083 · n_rows 151 · pr_auc_lo 0.29125 · pr_auc_hi 0.53033</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode1_stage1_only</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37239 · n_rows 362 · pr_auc_lo 0.30561 · pr_auc_hi 0.48073</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode1_stage1_only</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41827 · n_rows 1189 · pr_auc_lo 0.36837 · pr_auc_hi 0.48145</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode1_stage1_only</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.4022 · n_rows 1000 · pr_auc_lo 0.35542 · pr_auc_hi 0.46925</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode2_stage1+telemetry(OffsetLogit)</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.43644 · n_rows 2400 · pr_auc_lo 0.40379 · pr_auc_hi 0.48574 · diff_vs_mode1 0.035058</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode2_stage1+telemetry(OffsetLogit)</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.49576 · n_rows 151 · pr_auc_lo 0.38039 · pr_auc_hi 0.62175 · diff_vs_mode1 0.10493</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode2_stage1+telemetry(OffsetLogit)</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41711 · n_rows 362 · pr_auc_lo 0.33285 · pr_auc_hi 0.53111 · diff_vs_mode1 0.044714</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode2_stage1+telemetry(OffsetLogit)</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41827 · n_rows 1189 · pr_auc_lo 0.36837 · pr_auc_hi 0.48145 · diff_vs_mode1 0</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode2_stage1+telemetry(OffsetLogit)</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.47426 · n_rows 1000 · pr_auc_lo 0.42468 · pr_auc_hi 0.53972 · diff_vs_mode1 0.072055</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(OffsetLogit)</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.45668 · n_rows 2400 · pr_auc_lo 0.42237 · pr_auc_hi 0.49962 · diff_vs_mode1 0.055297</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(OffsetLogit)</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.53013 · n_rows 151 · pr_auc_lo 0.36647 · pr_auc_hi 0.65214 · diff_vs_mode1 0.13931</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(OffsetLogit)</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.47933 · n_rows 362 · pr_auc_lo 0.37223 · pr_auc_hi 0.56713 · diff_vs_mode1 0.10694</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(OffsetLogit)</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41827 · n_rows 1189 · pr_auc_lo 0.36837 · pr_auc_hi 0.48145 · diff_vs_mode1 0</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(OffsetLogit)</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.49885 · n_rows 1000 · pr_auc_lo 0.44992 · pr_auc_hi 0.56232 · diff_vs_mode1 0.096642</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(neural_gate)</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.46289 · n_rows 2400 · pr_auc_lo 0.42563 · pr_auc_hi 0.51936 · diff_vs_mode1 0.06151</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(neural_gate)</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.70747 · n_rows 151 · pr_auc_lo 0.53594 · pr_auc_hi 0.84488 · diff_vs_mode1 0.31664</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(neural_gate)</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.60596 · n_rows 362 · pr_auc_lo 0.51226 · pr_auc_hi 0.72981 · diff_vs_mode1 0.23357</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(neural_gate)</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41827 · n_rows 1189 · pr_auc_lo 0.36837 · pr_auc_hi 0.48145 · diff_vs_mode1 0</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>Mode3_full(neural_gate)</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.51862 · n_rows 1000 · pr_auc_lo 0.45286 · pr_auc_hi 0.59647 · diff_vs_mode1 0.11642</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.48094 · n_rows 2400 · pr_auc_lo 0.43774 · pr_auc_hi 0.52507</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.48431 · n_rows 151 · pr_auc_lo 0.34078 · pr_auc_hi 0.65261</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.50268 · n_rows 362 · pr_auc_lo 0.38591 · pr_auc_hi 0.60792</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.51984 · n_rows 1189 · pr_auc_lo 0.46349 · pr_auc_hi 0.57688</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.46011 · n_rows 1000 · pr_auc_lo 0.41076 · pr_auc_hi 0.51954</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>V1_BUG_neural_gate_masks_all_ones</td>
+      <td>synthetic all_test_rows(masked)</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.46415 · n_rows 2400 · pr_auc_lo 0.42494 · pr_auc_hi 0.5215 · diff_vs_mode1 0.062773</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>V1_BUG_neural_gate_masks_all_ones</td>
+      <td>synthetic rows_with_both</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.70747 · n_rows 151 · pr_auc_lo 0.53594 · pr_auc_hi 0.84488 · diff_vs_mode1 0.31664</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>V1_BUG_neural_gate_masks_all_ones</td>
+      <td>synthetic rows_with_image</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.59857 · n_rows 362 · pr_auc_lo 0.50422 · pr_auc_hi 0.72312 · diff_vs_mode1 0.22618</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>V1_BUG_neural_gate_masks_all_ones</td>
+      <td>synthetic rows_with_neither</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.43473 · n_rows 1189 · pr_auc_lo 0.3916 · pr_auc_hi 0.49135 · diff_vs_mode1 0.016462</td>
+    </tr>
+    <tr>
+      <td>fusion_modes_eval</td>
+      <td>V1_BUG_neural_gate_masks_all_ones</td>
+      <td>synthetic rows_with_telemetry</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.5127 · n_rows 1000 · pr_auc_lo 0.44785 · pr_auc_hi 0.59487 · diff_vs_mode1 0.11049</td>
+    </tr>
+    <tr>
+      <td>ood_benchmark</td>
+      <td>IsolationForest(flat, matched inputs)</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>auroc 0.64091 · auprc 0.071982 · fpr_at_95tpr 0.88999 · tpr_at_5pct_fpr 0.20548 · n_faults 73</td>
+    </tr>
+    <tr>
+      <td>ood_benchmark</td>
+      <td>ProcessContextOOD(fused)</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>auroc 0.95864 · auprc 0.70116 · fpr_at_95tpr 0.22733 · tpr_at_5pct_fpr 0.84932 · flag_rate_alpha05 0.0575</td>
+    </tr>
+    <tr>
+      <td>ood_benchmark</td>
+      <td>component:ecod</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>auroc 0.87166 · auprc 0.18077 · fpr_at_95tpr 0.40825 · tpr_at_5pct_fpr 0.35616 · n_faults 73</td>
+    </tr>
+    <tr>
+      <td>ood_benchmark</td>
+      <td>component:res_maha</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>auroc 0.95354 · auprc 0.72569 · fpr_at_95tpr 0.27675 · tpr_at_5pct_fpr 0.84932 · n_faults 73</td>
+    </tr>
+    <tr>
+      <td>ood_benchmark</td>
+      <td>component:vae_recon</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>auroc 0.94822 · auprc 0.6239 · fpr_at_95tpr 0.26085 · tpr_at_5pct_fpr 0.72603 · n_faults 73</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>CatBoost_tuned</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36623 · macro_roc_auc 0.77838 · n_repeats 3 · pr_auc_mean_over_repeats 0.36302 · pr_auc_sd_over_repeats 0.0025351</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30715 · macro_roc_auc 0.73128 · n_repeats 3 · pr_auc_mean_over_repeats 0.3058 · pr_auc_sd_over_repeats 0.0041121</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>Ensemble</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3744 · macro_roc_auc 0.78602 · n_repeats 3 · pr_auc_mean_over_repeats 0.3724 · pr_auc_sd_over_repeats 0.0027159</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>Ensemble+TabICL</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37619 · macro_roc_auc 0.78634 · n_repeats 1 · pr_auc_mean_over_repeats 0.37619 · pr_auc_sd_over_repeats 0</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>LR_eng</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36913 · macro_roc_auc 0.7817 · n_repeats 3 · pr_auc_mean_over_repeats 0.37122 · pr_auc_sd_over_repeats 0.0016683</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>LR_raw</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.29421 · macro_roc_auc 0.72738 · n_repeats 3 · pr_auc_mean_over_repeats 0.29678 · pr_auc_sd_over_repeats 0.0019281</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36998 · macro_roc_auc 0.78523 · n_repeats 3 · pr_auc_mean_over_repeats 0.36281 · pr_auc_sd_over_repeats 0.0060018</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>MLP</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.29282 · macro_roc_auc 0.72287 · n_repeats 3 · pr_auc_mean_over_repeats 0.2937 · pr_auc_sd_over_repeats 0.0022815</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>Prevalence</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.052755 · macro_roc_auc 0.48737 · n_repeats 3 · pr_auc_mean_over_repeats 0.052456 · pr_auc_sd_over_repeats 0.00021739</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>RandomForest</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.32085 · macro_roc_auc 0.75554 · n_repeats 3 · pr_auc_mean_over_repeats 0.31886 · pr_auc_sd_over_repeats 0.0024899</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>TabICL</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37484 · macro_roc_auc 0.78245 · n_repeats 1 · pr_auc_mean_over_repeats 0.37484 · pr_auc_sd_over_repeats 0</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>TabM</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30571 · macro_roc_auc 0.73392 · n_repeats 3 · pr_auc_mean_over_repeats 0.30528 · pr_auc_sd_over_repeats 0.0040971</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_cv</td>
+      <td>TabPFN</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>UNAVAILABLE</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36623 · macro_roc_auc 0.77838 · pr_auc_lo 0.3348 · pr_auc_hi 0.3957 · macro_lift 6.8322</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41874 · macro_roc_auc 0.81118 · pr_auc_lo 0.37099 · pr_auc_hi 0.46721 · macro_lift 7.0352</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3668 · macro_roc_auc 0.77529 · pr_auc_lo 0.33899 · pr_auc_hi 0.3971 · macro_lift 6.8665</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.35989 · macro_roc_auc 0.77384 · pr_auc_lo 0.33218 · pr_auc_hi 0.39252 · macro_lift 6.7313</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned(hp from realistic world)</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.44483 · macro_roc_auc 0.83433 · pr_auc_lo 0.38686 · pr_auc_hi 0.50109 · macro_lift 10.517</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned(hp from realistic world)</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.19074 · macro_roc_auc 0.6714 · pr_auc_lo 0.15412 · pr_auc_hi 0.23866 · macro_lift 4.0578</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_tuned(hp from realistic world)</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3179 · macro_roc_auc 0.76717 · pr_auc_lo 0.26872 · pr_auc_hi 0.36615 · macro_lift 7.4206</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30715 · macro_roc_auc 0.73128 · pr_auc_lo 0.27854 · pr_auc_hi 0.33597 · macro_lift 5.7125</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.35319 · macro_roc_auc 0.74946 · pr_auc_lo 0.31284 · pr_auc_hi 0.39801 · macro_lift 5.8658</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.2996 · macro_roc_auc 0.71276 · pr_auc_lo 0.27266 · pr_auc_hi 0.33081 · macro_lift 5.5336</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.29399 · macro_roc_auc 0.72436 · pr_auc_lo 0.26906 · pr_auc_hi 0.32177 · macro_lift 5.3561</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.38488 · macro_roc_auc 0.79513 · pr_auc_lo 0.32011 · pr_auc_hi 0.43855 · macro_lift 9.1038</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.17481 · macro_roc_auc 0.64329 · pr_auc_lo 0.14104 · pr_auc_hi 0.2183 · macro_lift 3.7835</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>CatBoost_v1style</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.2757 · macro_roc_auc 0.72212 · pr_auc_lo 0.23218 · pr_auc_hi 0.3229 · macro_lift 6.4237</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3744 · macro_roc_auc 0.78602 · pr_auc_lo 0.3436 · pr_auc_hi 0.40383 · macro_lift 7.0428</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.42807 · macro_roc_auc 0.81629 · pr_auc_lo 0.38052 · pr_auc_hi 0.47311 · macro_lift 7.2059</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37223 · macro_roc_auc 0.77426 · pr_auc_lo 0.34299 · pr_auc_hi 0.40325 · macro_lift 7</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37085 · macro_roc_auc 0.78198 · pr_auc_lo 0.34184 · pr_auc_hi 0.40489 · macro_lift 6.9733</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble+TabICL</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37619 · macro_roc_auc 0.78634 · pr_auc_lo 0.34587 · pr_auc_hi 0.40587 · macro_lift 7.0869</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Ensemble+TabICL</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.43059 · macro_roc_auc 0.816 · pr_auc_lo 0.38219 · pr_auc_hi 0.47571 · macro_lift 7.2529</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36913 · macro_roc_auc 0.7817 · pr_auc_lo 0.34032 · pr_auc_hi 0.39943 · macro_lift 6.9263</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.42103 · macro_roc_auc 0.80943 · pr_auc_lo 0.37589 · pr_auc_hi 0.46614 · macro_lift 7.0582</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36695 · macro_roc_auc 0.76991 · pr_auc_lo 0.3361 · pr_auc_hi 0.3976 · macro_lift 6.9189</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3674 · macro_roc_auc 0.78083 · pr_auc_lo 0.33906 · pr_auc_hi 0.40013 · macro_lift 6.895</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.44799 · macro_roc_auc 0.83407 · pr_auc_lo 0.39242 · pr_auc_hi 0.50493 · macro_lift 10.609</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.18756 · macro_roc_auc 0.65782 · pr_auc_lo 0.15251 · pr_auc_hi 0.23517 · macro_lift 3.9684</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_eng</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.31962 · macro_roc_auc 0.76635 · pr_auc_lo 0.26941 · pr_auc_hi 0.36909 · macro_lift 7.4229</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_raw</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.29421 · macro_roc_auc 0.72738 · pr_auc_lo 0.27011 · pr_auc_hi 0.326 · macro_lift 5.4202</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LR_raw</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.34983 · macro_roc_auc 0.7491 · pr_auc_lo 0.31072 · pr_auc_hi 0.39207 · macro_lift 5.8139</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36998 · macro_roc_auc 0.78523 · pr_auc_lo 0.33867 · pr_auc_hi 0.40014 · macro_lift 6.9492</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.41805 · macro_roc_auc 0.81713 · pr_auc_lo 0.3709 · pr_auc_hi 0.46628 · macro_lift 7.0375</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36014 · macro_roc_auc 0.77195 · pr_auc_lo 0.33098 · pr_auc_hi 0.39104 · macro_lift 6.6938</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.35702 · macro_roc_auc 0.78411 · pr_auc_lo 0.32882 · pr_auc_hi 0.39077 · macro_lift 6.6433</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.44955 · macro_roc_auc 0.83527 · pr_auc_lo 0.39205 · pr_auc_hi 0.50395 · macro_lift 10.623</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.20225 · macro_roc_auc 0.66946 · pr_auc_lo 0.15608 · pr_auc_hi 0.25205 · macro_lift 4.3801</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>LightGBM_tuned</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.3341 · macro_roc_auc 0.76865 · pr_auc_lo 0.28162 · pr_auc_hi 0.3849 · macro_lift 7.808</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>MLP</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.29282 · macro_roc_auc 0.72287 · pr_auc_lo 0.26876 · pr_auc_hi 0.32216 · macro_lift 5.4065</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>MLP</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.32321 · macro_roc_auc 0.73109 · pr_auc_lo 0.2866 · pr_auc_hi 0.36671 · macro_lift 5.2844</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic final_test_temporal</td>
+      <td>ceiling</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.44297 · macro_roc_auc 0.83561 · pr_auc_lo 0.40001 · pr_auc_hi 0.48847 · macro_lift 7.4593</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.40065 · macro_roc_auc 0.79682 · pr_auc_lo 0.37083 · pr_auc_hi 0.43468 · macro_lift 7.6288</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.40065 · macro_roc_auc 0.79682 · pr_auc_lo 0.37083 · pr_auc_hi 0.43468 · macro_lift 7.6288</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.46029 · macro_roc_auc 0.8478 · pr_auc_lo 0.39768 · pr_auc_hi 0.51189 · macro_lift 10.882</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.2039 · macro_roc_auc 0.68138 · pr_auc_lo 0.16189 · pr_auc_hi 0.25209 · macro_lift 4.3458</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_feature_level</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.34522 · macro_roc_auc 0.78335 · pr_auc_lo 0.28246 · pr_auc_hi 0.39804 · macro_lift 8.092</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>ORACLE_full_latent(not attainable)</td>
+      <td>synthetic final_test_temporal</td>
+      <td>ceiling</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.48094 · macro_roc_auc 0.85002 · pr_auc_lo 0.42845 · pr_auc_hi 0.52464 · macro_lift 8.1222</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Prevalence</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.052755 · macro_roc_auc 0.48737 · pr_auc_lo 0.048663 · pr_auc_hi 0.057897 · macro_lift 0.97171</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Prevalence</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.060937 · macro_roc_auc 0.5 · pr_auc_lo 0.05125 · pr_auc_hi 0.069172 · macro_lift 1</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Prevalence</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.044583 · macro_roc_auc 0.5 · pr_auc_lo 0.037812 · pr_auc_hi 0.051461 · macro_lift 1</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Prevalence</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.045312 · macro_roc_auc 0.5 · pr_auc_lo 0.038849 · pr_auc_hi 0.050734 · macro_lift 1</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>Prevalence</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.043438 · macro_roc_auc 0.5 · pr_auc_lo 0.036875 · pr_auc_hi 0.049378 · macro_lift 1</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>RandomForest</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.32085 · macro_roc_auc 0.75554 · pr_auc_lo 0.29446 · pr_auc_hi 0.35004 · macro_lift 5.9576</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>RandomForest</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37646 · macro_roc_auc 0.78386 · pr_auc_lo 0.33044 · pr_auc_hi 0.41935 · macro_lift 6.2743</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabICL</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.37484 · macro_roc_auc 0.78245 · pr_auc_lo 0.34508 · pr_auc_hi 0.40422 · macro_lift 7.0725</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabICL</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.42594 · macro_roc_auc 0.80775 · pr_auc_lo 0.38049 · pr_auc_hi 0.47154 · macro_lift 7.1532</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30571 · macro_roc_auc 0.73392 · pr_auc_lo 0.28003 · pr_auc_hi 0.33342 · macro_lift 5.701</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic final_test_temporal</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.35121 · macro_roc_auc 0.76052 · pr_auc_lo 0.31285 · pr_auc_hi 0.39148 · macro_lift 5.8227</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic lofo_weave_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30156 · macro_roc_auc 0.71126 · pr_auc_lo 0.27265 · pr_auc_hi 0.33509 · macro_lift 5.6144</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic logo_style_folds</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.30324 · macro_roc_auc 0.72314 · pr_auc_lo 0.27566 · pr_auc_hi 0.33521 · macro_lift 5.6519</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic world_easy</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.36065 · macro_roc_auc 0.78264 · pr_auc_lo 0.30029 · pr_auc_hi 0.42096 · macro_lift 8.6015</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic world_hard</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.16398 · macro_roc_auc 0.6323 · pr_auc_lo 0.12548 · pr_auc_hi 0.21542 · macro_lift 3.5623</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabM</td>
+      <td>synthetic world_realistic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_pr_auc 0.26059 · macro_roc_auc 0.72346 · pr_auc_lo 0.21429 · pr_auc_hi 0.31002 · macro_lift 6.1995</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabPFN</td>
+      <td>synthetic cv_dev_oof</td>
+      <td>UNAVAILABLE</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>tabular_benchmark_results</td>
+      <td>TabPFN</td>
+      <td>synthetic final_test_temporal</td>
+      <td>UNAVAILABLE</td>
+      <td>1</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>telemetry_benchmark</td>
+      <td>Causal_Dilated_TCN</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc 0.7149 · roc_auc 0.8804 · fpr_at_90rec 0.4348 · test_tpr_at_val_tau 0.6947 · test_fpr_at_val_tau 0.0609</td>
+    </tr>
+    <tr>
+      <td>telemetry_benchmark</td>
+      <td>Light_PatchTST</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc 0.6301 · roc_auc 0.8572 · fpr_at_90rec 0.4882 · test_tpr_at_val_tau 0.5158 · test_fpr_at_val_tau 0.0422</td>
+    </tr>
+    <tr>
+      <td>telemetry_benchmark</td>
+      <td>Paper8_CNN1D_CausalNorm</td>
+      <td>synthetic</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc 0.2159 · roc_auc 0.631 · fpr_at_90rec 0.8075 · test_tpr_at_val_tau 0.5895 · test_fpr_at_val_tau 0.3814</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Causal_Dilated_TCN</td>
+      <td>ASM block</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.8638 · n_runs 1 · roc_auc_mean 0.896 · pr_auc_ci_lo_mean 0.8065 · pr_auc_ci_hi_mean 0.9148</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Causal_Dilated_TCN</td>
+      <td>ASM random</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.87632 · n_runs 5 · pr_auc_sd 0.024685 · roc_auc_mean 0.9235 · pr_auc_ci_lo_mean 0.8186</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>LR_summary_stats_baseline</td>
+      <td>ASM block</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.7396 · n_runs 1 · roc_auc_mean 0.8065 · pr_auc_ci_lo_mean 0.6637 · pr_auc_ci_hi_mean 0.8256</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>LR_summary_stats_baseline</td>
+      <td>ASM random</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.81978 · n_runs 5 · pr_auc_sd 0.028469 · roc_auc_mean 0.90736 · pr_auc_ci_lo_mean 0.75168</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Light_PatchTST</td>
+      <td>ASM block</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.8271 · n_runs 1 · roc_auc_mean 0.8719 · pr_auc_ci_lo_mean 0.7703 · pr_auc_ci_hi_mean 0.8909</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Light_PatchTST</td>
+      <td>ASM random</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.87434 · n_runs 5 · pr_auc_sd 0.021179 · roc_auc_mean 0.91916 · pr_auc_ci_lo_mean 0.81936</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Paper8_CNN1D_LeakFree</td>
+      <td>ASM block</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.6089 · n_runs 1 · roc_auc_mean 0.7517 · pr_auc_ci_lo_mean 0.5114 · pr_auc_ci_hi_mean 0.7052</td>
+    </tr>
+    <tr>
+      <td>telemetry_real_asm_benchmark</td>
+      <td>Paper8_CNN1D_LeakFree</td>
+      <td>ASM random</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>pr_auc_mean 0.6371 · n_runs 5 · pr_auc_sd 0.05894 · roc_auc_mean 0.81652 · pr_auc_ci_lo_mean 0.54376</td>
+    </tr>
+    <tr>
+      <td>vision_benchmark</td>
+      <td>ConvAE_DSSIM_Paper5</td>
+      <td>synthetic unsupervised_surface_uad</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>defect_pr_auc 0.3893 · defect_auroc 0.579</td>
+    </tr>
+    <tr>
+      <td>vision_benchmark</td>
+      <td>Dinomaly_DINOv2_S14</td>
+      <td>synthetic unsupervised_surface_uad</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>defect_pr_auc 0.7922 · defect_auroc 0.893</td>
+    </tr>
+    <tr>
+      <td>vision_benchmark</td>
+      <td>PatchCore_DINOv2_S14</td>
+      <td>synthetic unsupervised_surface_uad</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>defect_pr_auc 0.6695 · defect_auroc 0.7958</td>
+    </tr>
+    <tr>
+      <td>vision_benchmark</td>
+      <td>StitchingNet_MobileNetV3</td>
+      <td>synthetic supervised_cls</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_f1 0.9744 · defect_pr_auc 1 · defect_auroc 1</td>
+    </tr>
+    <tr>
+      <td>vision_benchmark</td>
+      <td>YOLO11s_Seam</td>
+      <td>synthetic object_detection</td>
+      <td>completed</td>
+      <td>1</td>
+      <td>macro_f1 0.8359 · map50 0.9046</td>
+    </tr>
+  </tbody>
+</table>
+<script>const q=document.querySelector('#q'),s=document.querySelector('#s');function update(){let n=0;for(const r of document.querySelectorAll('tbody tr')){r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase())||(s.value&&s.value!==r.cells[3].textContent);if(!r.hidden)n++}document.querySelector('#count').textContent=n+' rows'}q.oninput=s.onchange=update;update()</script>
