@@ -324,12 +324,18 @@ def rag_answer(query: str, row: dict) -> dict:
 
 
 # ---------------------------------------------------------------- telemetry
+def _telemetry_frame() -> pd.DataFrame:
+    # Streamlit may retain the sample picker across a backend module reload.
+    # Both the picker and the individual seam readers must work on a cold cache.
+    with _lock:
+        if "tel_df" not in _A:
+            _A["tel_df"] = pd.read_parquet(ROOT / "data" / "synthetic" / "stage2_telemetry.parquet")
+        return _A["tel_df"]
+
+
 def telemetry_samples(n_normal: int = 6, n_anom: int = 6) -> dict:
     try:
-        if "tel_df" not in _A:
-            df = pd.read_parquet(ROOT / "data" / "synthetic" / "stage2_telemetry.parquet")
-            _A["tel_df"] = df
-        df = _A["tel_df"]
+        df = _telemetry_frame()
         meta = df.groupby("seam_id", sort=False).agg(y=("y_seam_anomaly", "first"), style=("style_id", "first"))
         pick = list(meta[meta.y == 1].index[:n_anom]) + list(meta[meta.y == 0].index[:n_normal])
         return {"ok": True, "items": [(s, int(meta.loc[s, "y"]), meta.loc[s, "style"]) for s in pick]}
@@ -338,13 +344,13 @@ def telemetry_samples(n_normal: int = 6, n_anom: int = 6) -> dict:
 
 
 def telemetry_seam(seam_id: str) -> np.ndarray | None:
-    g = _A["tel_df"]
+    g = _telemetry_frame()
     g = g[g.seam_id == seam_id].sort_values("stitch_idx")
     return g[CHANNELS].to_numpy(np.float32)
 
 
 def telemetry_stitch_labels(seam_id: str) -> np.ndarray | None:
-    g = _A["tel_df"]
+    g = _telemetry_frame()
     g = g[g.seam_id == seam_id].sort_values("stitch_idx")
     return g["y_stitch_anomaly"].to_numpy()
 
